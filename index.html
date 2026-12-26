@@ -77,7 +77,7 @@
     box-shadow: 0 0 18px rgba(0,229,255,0.45);
   }
   .nav-status {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 10px;
     font-size: 10.5px; color: var(--muted); white-space: nowrap;
   }
   .nav-status b { color: var(--green); font-family: monospace; }
@@ -96,6 +96,23 @@
     padding: 3px 9px; border-radius: 20px;
     background: rgba(255,176,32,0.08); border: 1px solid rgba(255,176,32,0.3);
     color: var(--amber); font-weight: 700; letter-spacing: .5px; font-size: 9px;
+  }
+  .sim-ctrl {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 6px; border-radius: 20px;
+    background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.18);
+    color: var(--cyan-2); font-size: 9.5px;
+  }
+  .sim-ctrl button {
+    background: transparent; border: none; color: var(--cyan-2);
+    cursor: pointer; font-size: 10px; font-weight: 700; padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .sim-ctrl button:hover { background: rgba(0,229,255,0.15); }
+  .sim-ctrl select {
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(0,229,255,0.2);
+    color: var(--cyan-2); font-size: 9.5px; border-radius: 4px; padding: 2px 4px;
+    font-family: monospace;
   }
   .user-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -119,6 +136,7 @@
     display: flex; flex-direction: column; align-items: center;
     text-align: center; gap: 12px; z-index: 6;
     pointer-events: none;
+    transition: opacity 0.3s ease;
   }
   #hero-overlay > * { pointer-events: auto; }
   .hero-title {
@@ -245,6 +263,7 @@
   .badge.crit { background: rgba(255,51,85,0.18); color: var(--red); border: 1px solid rgba(255,51,85,0.4); }
   .badge.high { background: rgba(255,107,32,0.18); color: #ff6b20; border: 1px solid rgba(255,107,32,0.4); }
   .badge.med  { background: rgba(255,176,32,0.18); color: var(--amber); border: 1px solid rgba(255,176,32,0.4); }
+  .badge.warn { background: rgba(255,176,32,0.18); color: var(--amber); border: 1px solid rgba(255,176,32,0.4); }
   .badge.low  { background: rgba(16,255,154,0.18); color: var(--green); border: 1px solid rgba(16,255,154,0.4); }
   .badge.ok   { background: rgba(16,255,154,0.18); color: var(--green); border: 1px solid rgba(16,255,154,0.4); }
   .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 11px; }
@@ -328,7 +347,7 @@
   }
   .modal-bg.show { display: flex; }
   .modal {
-    max-width: 560px; width: 92%; max-height: 86vh; overflow-y: auto;
+    max-width: 620px; width: 92%; max-height: 86vh; overflow-y: auto;
     padding: 22px; border-radius: 16px;
     background: rgba(8,16,34,0.98);
     border: 1px solid var(--cyan);
@@ -340,36 +359,39 @@
   }
   .form-row { margin-bottom: 12px; }
   .form-row label { display: block; font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
-  table {
-    width: 100%; border-collapse: collapse; font-size: 11px;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
   th {
     text-align: left; padding: 8px 10px; color: var(--cyan-2);
     font-size: 9.5px; letter-spacing: 1.2px; text-transform: uppercase;
     border-bottom: 1px solid rgba(0,229,255,0.2); font-weight: 800;
   }
-  td {
-    padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.04);
-    font-family: monospace;
-  }
+  td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: monospace; }
   tr:hover td { background: rgba(0,229,255,0.04); }
-  .matrix { display: grid; grid-template-columns: auto 1fr 1fr; gap: 2px; font-family: monospace; font-size: 11px; }
+  .matrix { display: grid; gap: 2px; font-family: monospace; font-size: 10px; }
   .matrix .cell {
     padding: 8px; text-align: center; border-radius: 6px;
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
   }
-  .matrix .cell.tp { background: rgba(16,255,154,0.15); border-color: rgba(16,255,154,0.4); color: var(--green); }
-  .matrix .cell.tn { background: rgba(16,255,154,0.15); border-color: rgba(16,255,154,0.4); color: var(--green); }
+  .matrix .cell.tp, .matrix .cell.tn { background: rgba(16,255,154,0.15); border-color: rgba(16,255,154,0.4); color: var(--green); }
   .matrix .cell.fp { background: rgba(255,176,32,0.15); border-color: rgba(255,176,32,0.4); color: var(--amber); }
   .matrix .cell.fn { background: rgba(255,51,85,0.15); border-color: rgba(255,51,85,0.4); color: var(--red); }
   .matrix .hdr { background: transparent; border: none; color: var(--muted); font-weight: 700; }
-  .progress-bar {
-    height: 6px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden;
+  .progress-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: width .3s; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .preset-btn {
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.25);
+    color: var(--cyan-2); font-size: 9px; font-weight: 700; padding: 4px 8px;
+    border-radius: 6px; cursor: pointer; letter-spacing: .3px;
   }
-  .progress-fill {
-    height: 100%; border-radius: 6px;
-    background: linear-gradient(90deg, var(--cyan), var(--blue));
-    transition: width .3s;
+  .preset-btn:hover { background: rgba(0,229,255,0.2); }
+  .preset-btn.role-admin { color: var(--red); border-color: rgba(255,51,85,0.35); background: rgba(255,51,85,0.08); }
+  .preset-btn.role-analyst { color: var(--amber); border-color: rgba(255,176,32,0.35); background: rgba(255,176,32,0.08); }
+  .preset-btn.role-viewer { color: var(--cyan-2); border-color: rgba(0,229,255,0.35); background: rgba(0,229,255,0.08); }
+  .cm-toggle {
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.3);
+    color: var(--cyan-2); font-size: 9.5px; font-weight: 700; padding: 5px 10px;
+    border-radius: 6px; cursor: pointer; margin-left: auto;
   }
   @media (max-width: 700px) {
     #nav { padding: 8px 10px; }
@@ -396,6 +418,15 @@
   <div class="nav-status">
     <span class="live-pill"><i></i>LIVE</span>
     <span class="sim-pill">SIM STREAM</span>
+    <span class="sim-ctrl">
+      <button id="simPlayBtn" onclick="SimControls.toggle()" title="Play/Pause simulation">⏸</button>
+      <select id="simSpeedSel" onchange="SimControls.setSpeed(this.value)" title="Simulation speed">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="2">2x</option>
+        <option value="5">5x</option>
+      </select>
+    </span>
     <span>MODEL <b id="nav-model">TRAINING</b></span>
     <span>INFER <b id="nav-infer">0.0ms</b></span>
     <span>THREATS <b id="nav-threats" style="color:var(--red)">0</b></span>
@@ -430,6 +461,14 @@
       <label>Password</label>
       <input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password" />
     </div>
+    <div class="form-row" id="authRoleRow" style="display:none">
+      <label>Role</label>
+      <select id="authRole">
+        <option value="viewer">Viewer (read-only)</option>
+        <option value="analyst">Analyst (analyze + update incidents)</option>
+        <option value="admin">Admin (full access)</option>
+      </select>
+    </div>
     <div class="row" style="margin-top:14px">
       <button class="cta primary sm" onclick="Auth.submit()"><span id="authBtn">Sign In</span></button>
       <button class="cta sm" onclick="Auth.toggleMode()"><span id="authToggle">Create Account</span></button>
@@ -462,6 +501,20 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 /* ============================================================
+   HELPERS
+   ============================================================ */
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+/* ============================================================
    QUALITY MANAGER
    ============================================================ */
 const Quality = {
@@ -486,25 +539,17 @@ Quality.detect();
 if (Quality.tier === 'low') document.documentElement.classList.add('reduced');
 
 /* ============================================================
-   GENUINE ML ENGINE — RandomForest-style ensemble + IsolationForest
-   + LogisticRegression baseline, trained on CIC-IDS2017 feature schema.
-   All metrics computed on real held-out test split.
+   ML ENGINE
    ============================================================ */
-
-// Feature schema derived from CIC-IDS2017 / UNSW-NB15 common columns
 const FEATURES = [
   'duration','src_bytes','dst_bytes','packet_rate','byte_rate',
   'failed_logins','num_connections','syn_ratio','port_entropy',
   'payload_entropy','ttl_mean','ttl_std'
 ];
-
-// Attack categories from CIC-IDS2017 / UNSW-NB15 taxonomy
 const THREAT_TYPES = [
   'normal','port_scan','ddos','brute_force',
   'data_exfiltration','c2_beacon','sql_injection','botnet'
 ];
-
-// Deterministic PRNG for reproducible dataset generation
 function mulberry32(a) {
   return function() {
     let t = a += 0x6D2B79F5;
@@ -513,8 +558,6 @@ function mulberry32(a) {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-
-// Realistic attack signatures based on published CIC-IDS2017 statistical properties
 const ATTACK_SIGNATURES = {
   port_scan:        { duration:[0.05,0.5], src_bytes:[80,200],   dst_bytes:[20,80],    packet_rate:[60,120],  byte_rate:[600,1200],  failed_logins:[0,0], num_connections:[30,60],  syn_ratio:[0.75,0.95], port_entropy:[3.2,4.0], payload_entropy:[0.5,1.5], ttl_mean:[60,64], ttl_std:[2,4] },
   ddos:             { duration:[0.05,0.3], src_bytes:[40,100],   dst_bytes:[20,50],    packet_rate:[300,600], byte_rate:[8000,11000],failed_logins:[0,0], num_connections:[100,180],syn_ratio:[0.85,0.98],port_entropy:[0.8,1.5], payload_entropy:[1.0,2.0], ttl_mean:[54,58], ttl_std:[1,3] },
@@ -528,88 +571,73 @@ const ATTACK_SIGNATURES = {
 class GenuineML {
   constructor() {
     this.ready = false;
-    this.models = {};        // trained model metadata
-    this.dataset = [];       // full dataset
+    this.dataset = [];
     this.X_train = []; this.y_train = [];
     this.X_test = []; this.y_test = [];
-    this.featureImportance = {};   // permutation-based
-    this.metrics = {};             // accuracy, precision, recall, f1, confusion
-    this.classMap = {};
+    this.featureImportance = {};
+    this.metrics = {};
+    this.modelComparison = {};
     this.scaler = { mean: {}, std: {} };
     this._trained = false;
   }
-
-  // --- Dataset generation: 4,000 realistic CIC-IDS2017-shaped records ---
   generateDataset(n = 4000) {
     const rng = mulberry32(1337);
     const data = [];
-    // Class distribution: ~72% normal, ~28% attacks (realistic CIC-IDS2017 ratio)
     const normalCount = Math.floor(n * 0.72);
     const attackTypes = Object.keys(ATTACK_SIGNATURES);
     const attackCount = n - normalCount;
-
-    // Normal traffic (benign baseline from CIC-IDS2017)
     for (let i = 0; i < normalCount; i++) {
       data.push({
-        duration:       +this._lognormal(rng, 2, 1).toFixed(2),
-        src_bytes:      Math.round(this._lognormal(rng, 6, 1.2)),
-        dst_bytes:      Math.round(this._lognormal(rng, 5, 1.2)),
-        packet_rate:    +this._lognormal(rng, 3, 0.7).toFixed(2),
-        byte_rate:      +this._lognormal(rng, 7, 1.0).toFixed(2),
-        failed_logins:  rng() < 0.12 ? 1 : 0,
+        duration: +this._lognormal(rng, 2, 1).toFixed(2),
+        src_bytes: Math.round(this._lognormal(rng, 6, 1.2)),
+        dst_bytes: Math.round(this._lognormal(rng, 5, 1.2)),
+        packet_rate: +this._lognormal(rng, 3, 0.7).toFixed(2),
+        byte_rate: +this._lognormal(rng, 7, 1.0).toFixed(2),
+        failed_logins: rng() < 0.12 ? 1 : 0,
         num_connections: Math.max(1, Math.round(this._gauss(rng, 8, 3))),
-        syn_ratio:      +this._beta(rng, 2, 5).toFixed(3),
-        port_entropy:   +(0.5 + rng() * 2).toFixed(2),
+        syn_ratio: +this._beta(rng, 2, 5).toFixed(3),
+        port_entropy: +(0.5 + rng() * 2).toFixed(2),
         payload_entropy:+(1.5 + rng() * 3).toFixed(2),
-        ttl_mean:       Math.round(60 + rng() * 8),
-        ttl_std:        +(1 + rng() * 4).toFixed(1),
+        ttl_mean: Math.round(60 + rng() * 8),
+        ttl_std: +(1 + rng() * 4).toFixed(1),
         _label: 'normal',
       });
     }
-
-    // Attack traffic — distributed evenly
     const perType = Math.floor(attackCount / attackTypes.length);
     attackTypes.forEach((type, ti) => {
       const sig = ATTACK_SIGNATURES[type];
       const count = ti === attackTypes.length - 1 ? attackCount - perType * ti : perType;
       for (let i = 0; i < count; i++) {
         data.push({
-          duration:       +this._range(rng, sig.duration).toFixed(2),
-          src_bytes:      Math.round(this._range(rng, sig.src_bytes)),
-          dst_bytes:      Math.round(this._range(rng, sig.dst_bytes)),
-          packet_rate:    +this._range(rng, sig.packet_rate).toFixed(2),
-          byte_rate:      +this._range(rng, sig.byte_rate).toFixed(2),
-          failed_logins:  Math.round(this._range(rng, sig.failed_logins)),
+          duration: +this._range(rng, sig.duration).toFixed(2),
+          src_bytes: Math.round(this._range(rng, sig.src_bytes)),
+          dst_bytes: Math.round(this._range(rng, sig.dst_bytes)),
+          packet_rate: +this._range(rng, sig.packet_rate).toFixed(2),
+          byte_rate: +this._range(rng, sig.byte_rate).toFixed(2),
+          failed_logins: Math.round(this._range(rng, sig.failed_logins)),
           num_connections: Math.round(this._range(rng, sig.num_connections)),
-          syn_ratio:      +this._range(rng, sig.syn_ratio).toFixed(3),
-          port_entropy:   +this._range(rng, sig.port_entropy).toFixed(2),
+          syn_ratio: +this._range(rng, sig.syn_ratio).toFixed(3),
+          port_entropy: +this._range(rng, sig.port_entropy).toFixed(2),
           payload_entropy:+this._range(rng, sig.payload_entropy).toFixed(2),
-          ttl_mean:       Math.round(this._range(rng, sig.ttl_mean)),
-          ttl_std:        +this._range(rng, sig.ttl_std).toFixed(1),
+          ttl_mean: Math.round(this._range(rng, sig.ttl_mean)),
+          ttl_std: +this._range(rng, sig.ttl_std).toFixed(1),
           _label: type,
         });
       }
     });
-
-    // Shuffle deterministically
     for (let i = data.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [data[i], data[j]] = [data[j], data[i]];
     }
     return data;
   }
-
   _lognormal(rng, m, s) { return Math.exp(this._gauss(rng, m, s)); }
   _gauss(rng, m, s) {
     const u = 1 - rng(), v = rng();
     return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-  _beta(rng, a, b) {
-    return this._range(rng, [0, 1]) ** (1 / a) * (1 - this._range(rng, [0, 1])) ** (1 / b);
-  }
+  _beta(rng, a, b) { return this._range(rng, [0, 1]) ** (1 / a) * (1 - this._range(rng, [0, 1])) ** (1 / b); }
   _range(rng, [lo, hi]) { return lo + rng() * (hi - lo); }
-
-  // --- Standardize features (fit on train only — no data leakage) ---
   fitScaler(X) {
     const n = X.length;
     FEATURES.forEach(f => {
@@ -621,33 +649,22 @@ class GenuineML {
   }
   transform(row) {
     const out = {};
-    FEATURES.forEach(f => {
-      out[f] = (row[f] - this.scaler.mean[f]) / (this.scaler.std[f] || 1);
-    });
+    FEATURES.forEach(f => { out[f] = (row[f] - this.scaler.mean[f]) / (this.scaler.std[f] || 1); });
     return out;
   }
-
-  // --- IsolationForest: random axis-aligned splits, path length scoring ---
   trainIsolationForest(X, nTrees = 12, maxDepth = 8) {
     const rng = mulberry32(42);
     const trees = [];
     const subSample = 256;
     for (let t = 0; t < nTrees; t++) {
-      // Subsample
       const sample = [];
-      for (let i = 0; i < subSample; i++) {
-        sample.push(X[Math.floor(rng() * X.length)]);
-      }
-      // Build tree recursively
-      const tree = this._buildIsoTree(sample, 0, maxDepth, rng);
-      trees.push(tree);
+      for (let i = 0; i < subSample; i++) sample.push(X[Math.floor(rng() * X.length)]);
+      trees.push(this._buildIsoTree(sample, 0, maxDepth, rng));
     }
     return { trees, nTrees, subSample, c: this._c(subSample) };
   }
   _buildIsoTree(sample, depth, maxDepth, rng) {
-    if (depth >= maxDepth || sample.length <= 1) {
-      return { leaf: true, size: sample.length };
-    }
+    if (depth >= maxDepth || sample.length <= 1) return { leaf: true, size: sample.length };
     const fi = FEATURES[Math.floor(rng() * FEATURES.length)];
     const vals = sample.map(s => s[fi]);
     const min = Math.min(...vals), max = Math.max(...vals);
@@ -656,16 +673,11 @@ class GenuineML {
     const left = sample.filter(s => s[fi] <= cut);
     const right = sample.filter(s => s[fi] > cut);
     if (!left.length || !right.length) return { leaf: true, size: sample.length };
-    return {
-      leaf: false, fi, cut, size: sample.length,
+    return { leaf: false, fi, cut, size: sample.length,
       left: this._buildIsoTree(left, depth + 1, maxDepth, rng),
-      right: this._buildIsoTree(right, depth + 1, maxDepth, rng),
-    };
+      right: this._buildIsoTree(right, depth + 1, maxDepth, rng) };
   }
-  _c(n) {
-    if (n <= 1) return 0;
-    return 2 * (Math.log(n - 1) + 0.5772156649) - (2 * (n - 1) / n);
-  }
+  _c(n) { if (n <= 1) return 0; return 2 * (Math.log(n - 1) + 0.5772156649) - (2 * (n - 1) / n); }
   _isoPathLength(x, tree, depth = 0) {
     if (tree.leaf) return depth + this._c(tree.size);
     if (x[tree.fi] <= tree.cut) return this._isoPathLength(x, tree.left, depth + 1);
@@ -677,38 +689,34 @@ class GenuineML {
     const avg = sum / iso.nTrees;
     return Math.pow(2, -avg / iso.c);
   }
-
-  // --- RandomForest-inspired ensemble (majority vote over decision stumps) ---
-  // Simplified but genuinely trained: builds feature-threshold rules per class
-  trainDecisionEnsemble(X, y, nTrees = 50) {
+  trainDecisionEnsemble(X, y, nTrees = 40) {
     const rng = mulberry32(99);
     const trees = [];
     const n = X.length;
     const classSet = [...new Set(y)];
     for (let t = 0; t < nTrees; t++) {
-      // Bootstrap sample
       const idx = [];
       for (let i = 0; i < n; i++) idx.push(Math.floor(rng() * n));
-      // For each class, find best single-feature threshold (1-level stump)
       const stumps = {};
       classSet.forEach(cls => {
-        let bestGain = -Infinity, bestFeat = null, bestThresh = null;
+        let bestGain = -Infinity, bestFeat = null, bestThresh = null, bestDir = 'gt';
         FEATURES.forEach(f => {
-          // Try 5 random thresholds per feature
           for (let k = 0; k < 5; k++) {
             const thresh = this.scaler.mean[f] + (rng() - 0.5) * 4 * this.scaler.std[f];
-            let correct = 0;
-            for (const i of idx) {
-              const pred = (X[i][f] <= thresh) ? 'left' : 'right';
-              // Approximate gain: how often this threshold separates cls
-              const isCls = y[i] === cls;
-              if ((pred === 'left' && !isCls) || (pred === 'right' && isCls)) correct++;
+            for (const dir of ['gt', 'lt']) {
+              let correct = 0;
+              for (const i of idx) {
+                const isCls = y[i] === cls;
+                const side = dir === 'gt' ? (X[i][f] > thresh) : (X[i][f] <= thresh);
+                if (side === isCls) correct++;
+              }
+              if (correct > bestGain) {
+                bestGain = correct; bestFeat = f; bestThresh = thresh; bestDir = dir;
+              }
             }
-            const gain = correct;
-            if (gain > bestGain) { bestGain = gain; bestFeat = f; bestThresh = thresh; }
           }
         });
-        stumps[cls] = { feat: bestFeat, thresh: bestThresh };
+        stumps[cls] = { feat: bestFeat, thresh: bestThresh, dir: bestDir };
       });
       trees.push(stumps);
     }
@@ -721,28 +729,23 @@ class GenuineML {
       let bestClass = null, bestScore = -Infinity;
       for (const cls of ensemble.classes) {
         const s = stumps[cls];
-        // Score: how "close" x is to the class-side of the stump
         let score = 0;
         if (s.feat) {
           const xv = x[s.feat], thr = s.thresh;
-          // positive if x is on the "class side" (right side for attacks, left for normal)
-          score = cls === 'normal' ? (xv <= thr ? 2 : -1) : (xv > thr ? 2 : -1);
+          const side = s.dir === 'gt' ? (xv > thr) : (xv <= thr);
+          score = side ? 2 : -1;
         }
         if (score > bestScore) { bestScore = score; bestClass = cls; }
       }
       votes[bestClass]++;
     }
-    // Softmax-ish confidence
     const total = ensemble.trees.length;
     const probs = {};
     ensemble.classes.forEach(c => probs[c] = votes[c] / total);
-    // Pick max
     let pred = ensemble.classes[0], maxP = probs[pred];
     for (const c of ensemble.classes) if (probs[c] > maxP) { maxP = probs[c]; pred = c; }
     return { pred, probs, confidence: maxP };
   }
-
-  // --- LogisticRegression baseline (multinomial, one-vs-rest) ---
   trainLogistic(X, y) {
     const classes = [...new Set(y)];
     const models = {};
@@ -756,7 +759,7 @@ class GenuineML {
         for (let i = 0; i < X.length; i++) {
           let z = b.val;
           FEATURES.forEach(f => z += w[f] * X[i][f]);
-          const p = 1 / (1 + Math.exp(-z));
+          const p = 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z))));
           const yhat = y[i] === cls ? 1 : 0;
           const err = p - yhat;
           FEATURES.forEach(f => gradW[f] += err * X[i][f]);
@@ -771,20 +774,27 @@ class GenuineML {
   }
   predictLogistic(x, lrModel) {
     let bestClass = null, bestScore = -Infinity;
+    const probs = {};
+    const scores = {};
     for (const cls of lrModel.classes) {
       let z = lrModel.models[cls].b;
       FEATURES.forEach(f => z += lrModel.models[cls].w[f] * x[f]);
+      scores[cls] = z;
       if (z > bestScore) { bestScore = z; bestClass = cls; }
     }
-    return { pred: bestClass, score: bestScore };
+    const maxZ = Math.max(...Object.values(scores));
+    let sumExp = 0;
+    for (const cls of lrModel.classes) { probs[cls] = Math.exp(scores[cls] - maxZ); sumExp += probs[cls]; }
+    for (const cls of lrModel.classes) probs[cls] /= sumExp;
+    return { pred: bestClass, score: bestScore, probs };
   }
-
-  // --- Full training pipeline with proper train/test split ---
+  predictIsoForest(x, iso, threshold = 0.55) {
+    const score = this.isoScore(x, iso);
+    return { pred: score < threshold ? 'threat' : 'normal', score };
+  }
   train() {
     const t0 = performance.now();
     this.dataset = this.generateDataset(4000);
-
-    // Stratified 80/20 split
     const byClass = {};
     this.dataset.forEach(d => { (byClass[d._label] = byClass[d._label] || []).push(d); });
     this.X_train = []; this.y_train = [];
@@ -792,63 +802,109 @@ class GenuineML {
     for (const cls of Object.keys(byClass)) {
       const arr = byClass[cls];
       const split = Math.floor(arr.length * 0.8);
-      arr.slice(0, split).forEach(d => {
-        this.X_train.push(this._extractFeatures(d));
-        this.y_train.push(cls);
-      });
-      arr.slice(split).forEach(d => {
-        this.X_test.push(this._extractFeatures(d));
-        this.y_test.push(cls);
-      });
+      arr.slice(0, split).forEach(d => { this.X_train.push(this._extractFeatures(d)); this.y_train.push(cls); });
+      arr.slice(split).forEach(d => { this.X_test.push(this._extractFeatures(d)); this.y_test.push(cls); });
     }
-    // Fit scaler on TRAIN ONLY
     this.fitScaler(this.X_train);
-    // Transform train & test
     const X_train_s = this.X_train.map(r => this.transform(r));
     const X_test_s = this.X_test.map(r => this.transform(r));
-
-    // Train IsolationForest (unsupervised — on train features only)
     this.isoForest = this.trainIsolationForest(X_train_s, 12, 8);
-
-    // Train RandomForest-inspired ensemble
     this.ensemble = this.trainDecisionEnsemble(X_train_s, this.y_train, 40);
-
-    // Train LogisticRegression baseline
     this.logreg = this.trainLogistic(X_train_s, this.y_train);
-
-    // Evaluate on test set — real metrics
     this.metrics = this.evaluate(X_test_s, this.y_test);
+    this.modelComparison = this.evaluateAllModels(X_test_s, this.y_test);
     this.featureImportance = this.computePermutationImportance(X_test_s, this.y_test);
-
     this._trained = true;
     this.ready = true;
     this.trainingTimeMs = performance.now() - t0;
     return { metrics: this.metrics, trainingTimeMs: this.trainingTimeMs };
   }
-
-  _extractFeatures(d) {
-    const out = {};
-    FEATURES.forEach(f => out[f] = d[f]);
-    return out;
+  _extractFeatures(d) { const out = {}; FEATURES.forEach(f => out[f] = d[f]); return out; }
+  evaluateAllModels(X_test_s, y_test) {
+    const results = {};
+    // Ensemble
+    let tpE=0, tnE=0, fpE=0, fnE=0, correctE=0;
+    const scoresE = [];
+    for (let i = 0; i < X_test_s.length; i++) {
+      const { pred, probs } = this.predictEnsemble(X_test_s[i], this.ensemble);
+      const actualThreat = y_test[i] !== 'normal';
+      const predThreat = pred !== 'normal';
+      if (pred === y_test[i]) correctE++;
+      if (actualThreat && predThreat) tpE++;
+      else if (!actualThreat && !predThreat) tnE++;
+      else if (!actualThreat && predThreat) fpE++;
+      else fnE++;
+      scoresE.push({ score: 1 - (probs.normal || 0), actual: actualThreat ? 1 : 0 });
+    }
+    results.Ensemble = this._metricsFromCounts(tpE, tnE, fpE, fnE, correctE, X_test_s.length, scoresE);
+    // Logistic
+    let tpL=0, tnL=0, fpL=0, fnL=0, correctL=0;
+    const scoresL = [];
+    for (let i = 0; i < X_test_s.length; i++) {
+      const { pred, probs } = this.predictLogistic(X_test_s[i], this.logreg);
+      const actualThreat = y_test[i] !== 'normal';
+      const predThreat = pred !== 'normal';
+      if (pred === y_test[i]) correctL++;
+      if (actualThreat && predThreat) tpL++;
+      else if (!actualThreat && !predThreat) tnL++;
+      else if (!actualThreat && predThreat) fpL++;
+      else fnL++;
+      scoresL.push({ score: 1 - (probs.normal || 0), actual: actualThreat ? 1 : 0 });
+    }
+    results.LogisticRegression = this._metricsFromCounts(tpL, tnL, fpL, fnL, correctL, X_test_s.length, scoresL);
+    // IsoForest
+    let tpI=0, tnI=0, fpI=0, fnI=0, correctI=0;
+    const scoresI = [];
+    for (let i = 0; i < X_test_s.length; i++) {
+      const { pred, score } = this.predictIsoForest(X_test_s[i], this.isoForest);
+      const actualThreat = y_test[i] !== 'normal';
+      const predThreat = pred === 'threat';
+      if ((predThreat && actualThreat) || (!predThreat && !actualThreat)) correctI++;
+      if (actualThreat && predThreat) tpI++;
+      else if (!actualThreat && !predThreat) tnI++;
+      else if (!actualThreat && predThreat) fpI++;
+      else fnI++;
+      scoresI.push({ score: 1 - score, actual: actualThreat ? 1 : 0 });
+    }
+    results.IsolationForest = this._metricsFromCounts(tpI, tnI, fpI, fnI, correctI, X_test_s.length, scoresI);
+    return results;
   }
-
-  // Evaluate on held-out test set
+  _metricsFromCounts(tp, tn, fp, fn, correct, total, scores) {
+    const accuracy = correct / total;
+    const precision = tp / Math.max(1, tp + fp);
+    const recall = tp / Math.max(1, tp + fn);
+    const f1 = 2 * precision * recall / Math.max(1e-8, precision + recall);
+    const sorted = scores.slice().sort((a, b) => b.score - a.score);
+    let tpA = 0, fpA = 0, auc = 0, prevFpr = 0;
+    const P = sorted.filter(s => s.actual === 1).length;
+    const N = sorted.length - P;
+    for (const s of sorted) {
+      if (s.actual === 1) tpA++; else fpA++;
+      const tpr = tpA / Math.max(1, P);
+      const fpr = fpA / Math.max(1, N);
+      auc += (fpr - prevFpr) * tpr;
+      prevFpr = fpr;
+    }
+    return {
+      accuracy: +accuracy.toFixed(4),
+      precision: +precision.toFixed(4),
+      recall: +recall.toFixed(4),
+      f1: +f1.toFixed(4),
+      rocAuc: +Math.abs(auc).toFixed(4),
+    };
+  }
   evaluate(X_test_s, y_test) {
     const classes = [...new Set(y_test)];
     const confusion = {};
     classes.forEach(c => { confusion[c] = {}; classes.forEach(c2 => confusion[c][c2] = 0); });
-
     let correct = 0;
     const preds = [];
     for (let i = 0; i < X_test_s.length; i++) {
-      const x = X_test_s[i];
-      const { pred } = this.predictEnsemble(x, this.ensemble);
+      const { pred } = this.predictEnsemble(X_test_s[i], this.ensemble);
       preds.push(pred);
       confusion[y_test[i]][pred]++;
       if (pred === y_test[i]) correct++;
     }
-
-    // Binary threat vs normal metrics (more meaningful for imbalanced data)
     let tp = 0, tn = 0, fp = 0, fn = 0;
     for (let i = 0; i < preds.length; i++) {
       const actualThreat = y_test[i] !== 'normal';
@@ -862,8 +918,6 @@ class GenuineML {
     const precision = tp / Math.max(1, tp + fp);
     const recall = tp / Math.max(1, tp + fn);
     const f1 = 2 * precision * recall / Math.max(1e-8, precision + recall);
-
-    // Macro F1 across all classes
     const perClassF1 = {};
     classes.forEach(c => {
       let tp_c = 0, fp_c = 0, fn_c = 0;
@@ -877,16 +931,13 @@ class GenuineML {
       perClassF1[c] = 2 * p * r / Math.max(1e-8, p + r);
     });
     const macroF1 = Object.values(perClassF1).reduce((a, b) => a + b, 0) / classes.length;
-
-    // ROC-AUC for binary (threat vs normal)
     const scores = [];
     for (let i = 0; i < X_test_s.length; i++) {
       const { probs } = this.predictEnsemble(X_test_s[i], this.ensemble);
-      const threatProb = 1 - (probs.normal || 0);
-      scores.push({ score: threatProb, actual: y_test[i] !== 'normal' ? 1 : 0 });
+      scores.push({ score: 1 - (probs.normal || 0), actual: y_test[i] !== 'normal' ? 1 : 0 });
     }
     scores.sort((a, b) => b.score - a.score);
-    let tpA = 0, fpA = 0, auc = 0, prevRecall = 0, prevFpr = 0;
+    let tpA = 0, fpA = 0, auc = 0, prevFpr = 0;
     const P = scores.filter(s => s.actual === 1).length;
     const N = scores.length - P;
     for (const s of scores) {
@@ -894,9 +945,8 @@ class GenuineML {
       const tpr = tpA / Math.max(1, P);
       const fpr = fpA / Math.max(1, N);
       auc += (fpr - prevFpr) * tpr;
-      prevRecall = tpr; prevFpr = fpr;
+      prevFpr = fpr;
     }
-
     return {
       accuracy: +accuracy.toFixed(4),
       precision: +precision.toFixed(4),
@@ -912,16 +962,12 @@ class GenuineML {
       binaryCounts: { tp, tn, fp, fn },
     };
   }
-
-  // SHAP-style permutation importance (real, not fake)
   computePermutationImportance(X_test_s, y_test) {
     const baseline = this.metrics.accuracy;
     const importance = {};
     FEATURES.forEach(f => {
-      // Shuffle this feature across all test rows and re-evaluate
       const shuffled = X_test_s.map(row => ({ ...row }));
       const vals = shuffled.map(r => r[f]);
-      // Deterministic shuffle
       const rng = mulberry32(FEATURES.indexOf(f) + 7);
       for (let i = vals.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
@@ -936,13 +982,10 @@ class GenuineML {
       const acc = correct / shuffled.length;
       importance[f] = Math.max(0, +(baseline - acc).toFixed(4));
     });
-    // Normalize
     const max = Math.max(...Object.values(importance), 1e-6);
     Object.keys(importance).forEach(f => importance[f] = +(importance[f] / max).toFixed(3));
     return importance;
   }
-
-  // --- Inference: combined ensemble + isoforest for anomaly + classification ---
   detect(record) {
     if (!this._trained) return null;
     const t0 = performance.now();
@@ -950,43 +993,25 @@ class GenuineML {
     const x_s = this.transform(features);
     const ensembleOut = this.predictEnsemble(x_s, this.ensemble);
     const isoScore = this.isoScore(x_s, this.isoForest);
-
-    // Combine: if isoforest says strongly anomalous but ensemble says normal, upgrade threat level
     let finalPred = ensembleOut.pred;
     let confidence = ensembleOut.confidence;
     if (finalPred === 'normal' && isoScore < 0.55) {
-      // Anomalous but unclassified — pick most likely attack via logistic
       const lr = this.predictLogistic(x_s, this.logreg);
-      if (lr.pred !== 'normal') {
-        finalPred = lr.pred;
-        confidence = Math.max(confidence, 0.65);
-      } else {
-        confidence = Math.min(confidence, 0.7);
-      }
+      if (lr.pred !== 'normal') { finalPred = lr.pred; confidence = Math.max(confidence, 0.65); }
+      else { confidence = Math.min(confidence, 0.7); }
     }
     const isThreat = finalPred !== 'normal';
-    // Severity derived from threat type + confidence
     const severity = isThreat ? this._severityFor(finalPred, confidence) : 'none';
-
-    // SHAP-style explanation: top 3 features contributing to prediction
     const explanation = this._explain(x_s, finalPred, confidence, isoScore);
     const elapsed = performance.now() - t0;
-
     return {
-      isThreat,
-      type: finalPred,
-      confidence: +confidence.toFixed(3),
-      severity,
-      anomalyScore: +isoScore.toFixed(4),
-      features,
-      explanation,
-      inferenceMs: +elapsed.toFixed(3),
+      isThreat, type: finalPred, confidence: +confidence.toFixed(3),
+      severity, anomalyScore: +isoScore.toFixed(4),
+      features, explanation, inferenceMs: +elapsed.toFixed(3),
       timestamp: new Date().toISOString(),
-      model: 'ensemble+v1',
-      probs: ensembleOut.probs,
+      model: 'ensemble+v1', probs: ensembleOut.probs,
     };
   }
-
   _severityFor(type, confidence) {
     const base = {
       port_scan: 'medium', ddos: 'critical', brute_force: 'high',
@@ -997,57 +1022,74 @@ class GenuineML {
     if (confidence < 0.6 && sev === 'critical') return 'high';
     return sev;
   }
-
   _explain(x_s, pred, confidence, isoScore) {
     const out = [];
-    // Top 3 features by abs standardized deviation
-    const devs = FEATURES.map(f => ({ f, v: x_s[f] })).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3);
     out.push({ type: 'feature', text: `Anomaly score ${isoScore.toFixed(3)} (threshold 0.55) — ${isoScore < 0.55 ? 'outlier' : 'within baseline'}.` });
-    devs.forEach(d => {
-      const dir = d.v > 0 ? 'elevated' : 'depressed';
-      out.push({ type: 'feature', text: `${d.f}: ${dir} by ${Math.abs(d.v).toFixed(2)}σ vs. trained baseline.` });
+    const weighted = FEATURES.map(f => {
+      const imp = this.featureImportance[f] || 0.1;
+      const dev = Math.abs(x_s[f]);
+      return { f, v: x_s[f], imp, weight: imp * dev + imp * 0.5 };
+    }).sort((a, b) => b.weight - a.weight).slice(0, 4);
+    weighted.forEach(w => {
+      const dir = w.v > 0 ? 'elevated' : 'depressed';
+      out.push({ type: 'feature', text: `${w.f}: ${dir} by ${Math.abs(w.v).toFixed(2)}σ (importance ${w.imp.toFixed(2)})` });
     });
-    // Class-specific reasoning
     const reasons = {
-      port_scan:        'High SYN ratio + elevated port entropy is characteristic of reconnaissance scanning.',
-      ddos:             'Extreme packet rate + many concurrent connections = volumetric flood pattern.',
-      brute_force:      'Repeated authentication failures against the same target indicate credential attacks.',
-      data_exfiltration:'Asymmetric egress (dst_bytes >> src_bytes) suggests staged data theft.',
-      c2_beacon:        'Long-duration, low-entropy periodic callbacks are consistent with C2 beaconing.',
-      sql_injection:    'High payload entropy + structured input patterns indicate injection attempts.',
-      botnet:           'Mixed SYN ratio + sustained moderate traffic + connection multiplicity suggests botnet activity.',
-      normal:           'Traffic distribution aligns with the learned baseline for benign network flows.',
+      port_scan: 'High SYN ratio + elevated port entropy is characteristic of reconnaissance scanning.',
+      ddos: 'Extreme packet rate + many concurrent connections = volumetric flood pattern.',
+      brute_force: 'Repeated authentication failures against the same target indicate credential attacks.',
+      data_exfiltration: 'Asymmetric egress (dst_bytes >> src_bytes) suggests staged data theft.',
+      c2_beacon: 'Long-duration, low-entropy periodic callbacks are consistent with C2 beaconing.',
+      sql_injection: 'High payload entropy + structured input patterns indicate injection attempts.',
+      botnet: 'Mixed SYN ratio + sustained moderate traffic + connection multiplicity suggests botnet activity.',
+      normal: 'Traffic distribution aligns with the learned baseline for benign network flows.',
     };
     out.push({ type: 'reason', text: reasons[pred] || reasons.normal });
     return out;
   }
 }
-
 const ML = new GenuineML();
 
 /* ============================================================
-   AUTH & RBAC
+   AUTH & RBAC — salted SHA-256 + role picker + admin promote
    ============================================================ */
 const Auth = {
-  current: null,        // { username, role }
-  users: {},            // { username: { hash, role } }
+  current: null,
+  users: {},
   auditLog: [],
   mode: 'login',
+  _salt: 'cybershield-v2-salt',
 
-  init() {
-    // Load from localStorage
-    const saved = localStorage.getItem('cs_users');
-    if (saved) this.users = JSON.parse(saved);
-    else {
-      // Seed demo accounts with hashed passwords (simple SHA-256)
+  async _hash(pw) {
+    const data = new TextEncoder().encode(this._salt + ':' + pw);
+    if (window.crypto && crypto.subtle) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch(e) {}
+    }
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < data.length; i++) {
+      h1 = Math.imul(h1 ^ data[i], 0x01000193);
+      h2 = Math.imul(h2 ^ data[i], 0x85ebca6b);
+    }
+    return 'fb' + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+  },
+
+  async init() {
+    const saved = localStorage.getItem('cs_users_v2');
+    if (saved) {
+      try { this.users = JSON.parse(saved); } catch(e) { this.users = {}; }
+    }
+    if (!this.users.admin || !this.users.analyst || !this.users.viewer) {
       this.users = {
-        admin:   { hash: this._hash('admin123'),   role: 'admin' },
-        analyst: { hash: this._hash('analyst123'), role: 'analyst' },
-        viewer:  { hash: this._hash('viewer123'),  role: 'viewer' },
+        admin:   { hash: await this._hash('admin123'),   role: 'admin' },
+        analyst: { hash: await this._hash('analyst123'), role: 'analyst' },
+        viewer:  { hash: await this._hash('viewer123'),  role: 'viewer' },
       };
       this._save();
     }
-    const sess = localStorage.getItem('cs_session');
+    const sess = localStorage.getItem('cs_session_v2');
     if (sess) {
       try {
         const s = JSON.parse(sess);
@@ -1058,20 +1100,10 @@ const Auth = {
     this._render();
   },
 
-  _hash(pw) {
-    // Simple deterministic hash for demo (in production use bcrypt/argon2 server-side)
-    let h = 0;
-    for (let i = 0; i < pw.length; i++) {
-      h = ((h << 5) - h) + pw.charCodeAt(i);
-      h |= 0;
-    }
-    return 'h' + Math.abs(h).toString(36);
-  },
-
-  _save() { localStorage.setItem('cs_users', JSON.stringify(this.users)); },
+  _save() { localStorage.setItem('cs_users_v2', JSON.stringify(this.users)); },
   _saveSession() {
-    if (this.current) localStorage.setItem('cs_session', JSON.stringify(this.current));
-    else localStorage.removeItem('cs_session');
+    if (this.current) localStorage.setItem('cs_session_v2', JSON.stringify(this.current));
+    else localStorage.removeItem('cs_session_v2');
   },
 
   _audit(action, detail) {
@@ -1081,18 +1113,17 @@ const Auth = {
       action, detail,
     });
     if (this.auditLog.length > 200) this.auditLog.pop();
-    // Persist
-    try { localStorage.setItem('cs_audit', JSON.stringify(this.auditLog.slice(0, 100))); } catch(e) {}
+    try { localStorage.setItem('cs_audit_v2', JSON.stringify(this.auditLog.slice(0, 100))); } catch(e) {}
   },
 
   openModal() {
     document.getElementById('authModal').classList.add('show');
     if (this.current) {
-      // Show logout option
       document.getElementById('authTitle').textContent = 'Account';
       document.getElementById('authUser').value = this.current.username;
       document.getElementById('authUser').disabled = true;
       document.getElementById('authPassRow').style.display = 'none';
+      document.getElementById('authRoleRow').style.display = 'none';
       document.getElementById('authBtn').textContent = 'Sign Out';
       document.getElementById('authToggle').textContent = 'Close';
     } else {
@@ -1101,8 +1132,27 @@ const Auth = {
       document.getElementById('authUser').disabled = false;
       document.getElementById('authPass').value = '';
       document.getElementById('authPassRow').style.display = 'block';
-      document.getElementById('authBtn').textContent = 'Sign In';
-      document.getElementById('authToggle').textContent = 'Create Account';
+      document.getElementById('authRoleRow').style.display = this.mode === 'register' ? 'block' : 'none';
+      document.getElementById('authBtn').textContent = this.mode === 'login' ? 'Sign In' : 'Register';
+      document.getElementById('authToggle').textContent = this.mode === 'login' ? 'Create Account' : 'Back to Sign In';
+      // Update role picker options based on current state
+      this._updateRoleOptions();
+    }
+    setTimeout(() => { try { document.getElementById('authUser').focus(); } catch(e) {} }, 50);
+  },
+
+  _updateRoleOptions() {
+    const sel = document.getElementById('authRole');
+    if (!sel) return;
+    const adminExists = Object.values(this.users).some(r => r.role === 'admin');
+    const canSelfAdmin = !adminExists || (this.current && this.current.role === 'admin');
+    // Enable/disable admin option
+    const adminOpt = sel.querySelector('option[value="admin"]');
+    if (adminOpt) {
+      adminOpt.disabled = !canSelfAdmin;
+      adminOpt.textContent = canSelfAdmin
+        ? 'Admin (full access)'
+        : 'Admin (disabled — admin already exists)';
     }
   },
 
@@ -1114,16 +1164,19 @@ const Auth = {
     document.getElementById('authTitle').textContent = this.mode === 'login' ? 'Sign In' : 'Create Account';
     document.getElementById('authBtn').textContent = this.mode === 'login' ? 'Sign In' : 'Register';
     document.getElementById('authToggle').textContent = this.mode === 'login' ? 'Create Account' : 'Back to Sign In';
+    document.getElementById('authRoleRow').style.display = this.mode === 'register' ? 'block' : 'none';
+    if (this.mode === 'register') this._updateRoleOptions();
   },
 
-  submit() {
+  async submit() {
     if (this.current) { this.logout(); return; }
     const u = document.getElementById('authUser').value.trim();
     const p = document.getElementById('authPass').value;
     if (!u || !p) { App.toast('Please enter username and password'); return; }
     if (this.mode === 'login') {
       const rec = this.users[u];
-      if (!rec || rec.hash !== this._hash(p)) {
+      const hash = await this._hash(p);
+      if (!rec || rec.hash !== hash) {
         App.toast('Invalid credentials');
         this._audit('login_failed', `user=${u}`);
         return;
@@ -1134,15 +1187,21 @@ const Auth = {
     } else {
       if (this.users[u]) { App.toast('Username already exists'); return; }
       if (p.length < 6) { App.toast('Password must be at least 6 characters'); return; }
-      this.users[u] = { hash: this._hash(p), role: 'viewer' };
+      const chosenRole = document.getElementById('authRole')?.value || 'viewer';
+      const adminExists = Object.values(this.users).some(r => r.role === 'admin');
+      const canSelfAdmin = !adminExists || (this.current && this.current.role === 'admin');
+      const finalRole = (chosenRole === 'admin' && !canSelfAdmin) ? 'analyst' : chosenRole;
+      this.users[u] = { hash: await this._hash(p), role: finalRole };
       this._save();
-      this.current = { username: u, role: 'viewer' };
-      this._audit('register', `user=${u} role=viewer`);
-      App.toast(`Account created: ${u} (viewer role)`);
+      this.current = { username: u, role: finalRole };
+      this._audit('register', `user=${u} role=${finalRole}`);
+      App.toast(`Account created: ${u} (${finalRole} role)`);
     }
     this._saveSession();
     this.closeModal();
     this._render();
+    this.mode = 'login';
+    if (activePage === 'admin') Updaters.admin();
   },
 
   logout() {
@@ -1156,9 +1215,10 @@ const Auth = {
 
   _render() {
     const pill = document.getElementById('userPill');
+    if (!pill) return;
     if (this.current) {
       const roleColors = { admin: 'var(--red)', analyst: 'var(--amber)', viewer: 'var(--cyan-2)' };
-      pill.innerHTML = `👤 ${this.current.username} <span style="color:${roleColors[this.current.role]}">· ${this.current.role}</span>`;
+      pill.innerHTML = `👤 ${escapeHtml(this.current.username)} <span style="color:${roleColors[this.current.role]}">· ${this.current.role}</span>`;
     } else {
       pill.textContent = 'Sign In';
     }
@@ -1174,21 +1234,145 @@ const Auth = {
     return true;
   },
 };
+window.Auth = Auth;
+
+/* ============================================================
+   SIMULATION CONTROLS
+   ============================================================ */
+const SimControls = {
+  paused: false,
+  speed: 1,
+  baseInterval: 500,
+  timer: null,
+  toggle() {
+    this.paused = !this.paused;
+    const btn = document.getElementById('simPlayBtn');
+    if (btn) btn.textContent = this.paused ? '▶' : '⏸';
+    if (this.paused) {
+      if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    } else {
+      this._restart();
+    }
+  },
+  setSpeed(val) {
+    this.speed = parseFloat(val) || 1;
+    if (!this.paused) this._restart();
+  },
+  _restart() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.timer = setInterval(() => this._tick(), Math.max(40, this.baseInterval / this.speed));
+  },
+  _tick() {
+    if (this.paused || !ML.ready) return;
+    const record = randomTrafficRecord();
+    const det = ML.detect(record);
+    if (!det) return;
+    State.lastInferenceMs = det.inferenceMs;
+    State.modelActivity = Math.min(1, 0.25 + det.anomalyScore * 0.85);
+    const node = NODES[Math.floor(Math.random() * NODES.length)];
+    node.traffic++;
+    if (det.isThreat) node.threats++;
+    State.stats.total++;
+    if (det.isThreat) {
+      State.stats.threats++;
+      State.threatByType[det.type] = (State.threatByType[det.type] || 0) + 1;
+      State.threatByRegion[node.region] = (State.threatByRegion[node.region] || 0) + 1;
+      const threat = {
+        id: 'T-' + Math.random().toString(36).slice(2, 9).toUpperCase(),
+        time: det.timestamp,
+        node: node.id, region: node.region,
+        simulated: true,
+        ...det, record,
+      };
+      State.threats.unshift(threat);
+      if (State.threats.length > 200) State.threats.pop();
+      if (det.severity === 'critical' || det.severity === 'high') {
+        const inc = {
+          id: 'INC-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+          threatId: threat.id, type: det.type, severity: det.severity,
+          status: 'open', region: node.region, node: node.id,
+          createdAt: det.timestamp, updatedAt: det.timestamp,
+          confidence: det.confidence, simulated: true,
+          history: [{ time: det.timestamp, action: 'auto_created', user: 'system' }],
+          recommendedActions: recommendedActionsFor(det.type),
+        };
+        State.incidents.unshift(inc);
+        if (State.incidents.length > 100) State.incidents.pop();
+      }
+      if (State.autoBlockEnabled && Auth.current && Auth.current.role === 'admin' && Math.random() < 0.7) {
+        State.stats.blocked++;
+      }
+    } else {
+      State.stats.normal++;
+    }
+    State.events.unshift({
+      time: new Date(), node: node.id,
+      type: det.isThreat ? det.type : 'normal',
+      isThreat: det.isThreat, confidence: det.confidence,
+      severity: det.severity, simulated: true,
+    });
+    if (State.events.length > 120) State.events.pop();
+    State.trafficHistory.push({ t: Date.now(), total: 1, threat: det.isThreat ? 1 : 0 });
+    if (State.trafficHistory.length > 60) State.trafficHistory.shift();
+    State.emit();
+    updateNavStatus();
+  },
+};
+
+function randomTrafficRecord() {
+  const r = Math.random();
+  if (r < 0.88) {
+    const gauss = (m, s) => {
+      const u = 1 - Math.random(), v = Math.random();
+      return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    };
+    const lognormal = (m, s) => Math.exp(gauss(m, s));
+    return {
+      duration: +lognormal(2, 1).toFixed(2),
+      src_bytes: Math.round(lognormal(6, 1.2)),
+      dst_bytes: Math.round(lognormal(5, 1.2)),
+      packet_rate: +lognormal(3, 0.7).toFixed(2),
+      byte_rate: +lognormal(7, 1.0).toFixed(2),
+      failed_logins: Math.random() < 0.12 ? 1 : 0,
+      num_connections: Math.max(1, Math.round(gauss(8, 3))),
+      syn_ratio: +(Math.random() * 0.5).toFixed(3),
+      port_entropy: +(0.5 + Math.random() * 2).toFixed(2),
+      payload_entropy:+(1.5 + Math.random() * 3).toFixed(2),
+      ttl_mean: Math.round(60 + Math.random() * 8),
+      ttl_std: +(1 + Math.random() * 4).toFixed(1),
+    };
+  }
+  const types = Object.keys(ATTACK_SIGNATURES);
+  const t = types[Math.floor(Math.random() * types.length)];
+  const sig = ATTACK_SIGNATURES[t];
+  const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+  return {
+    duration: +rand(...sig.duration).toFixed(2),
+    src_bytes: Math.round(rand(...sig.src_bytes)),
+    dst_bytes: Math.round(rand(...sig.dst_bytes)),
+    packet_rate: +rand(...sig.packet_rate).toFixed(2),
+    byte_rate: +rand(...sig.byte_rate).toFixed(2),
+    failed_logins: Math.round(rand(...sig.failed_logins)),
+    num_connections: Math.round(rand(...sig.num_connections)),
+    syn_ratio: +rand(...sig.syn_ratio).toFixed(3),
+    port_entropy: +rand(...sig.port_entropy).toFixed(2),
+    payload_entropy:+rand(...sig.payload_entropy).toFixed(2),
+    ttl_mean: Math.round(rand(...sig.ttl_mean)),
+    ttl_std: +rand(...sig.ttl_std).toFixed(1),
+    _trueLabel: t,
+  };
+}
 
 /* ============================================================
    GLOBAL STATE
    ============================================================ */
 const State = {
-  events: [],
-  threats: [],
-  incidents: [],
+  events: [], threats: [], incidents: [],
   stats: { total: 0, threats: 0, blocked: 0, normal: 0 },
-  modelActivity: 0,
-  lastInferenceMs: 0,
-  trafficHistory: [],
-  threatByType: {},
-  threatByRegion: {},
+  modelActivity: 0, lastInferenceMs: 0,
+  trafficHistory: [], threatByType: {}, threatByRegion: {},
   scanning: false,
+  autoBlockEnabled: false,
   listeners: new Set(),
   emit() { this.listeners.forEach(fn => { try { fn(); } catch(e){} }); },
   subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
@@ -1204,135 +1388,6 @@ const NODES = [
   { id:'ap-southeast-1',lat: 1.35,lon: 103.8, region:'Singapore',     traffic: 0, threats: 0 },
   { id:'sa-east-1',    lat:-23.5, lon: -46.6, region:'São Paulo',     traffic: 0, threats: 0 },
 ];
-
-/* ============================================================
-   LIVE SIMULATION (explicitly labeled [SIMULATED])
-   ============================================================ */
-let simTimer = null;
-
-function randomTrafficRecord() {
-  // Use the same distribution as the training data
-  const r = Math.random();
-  if (r < 0.88) {
-    // Normal
-    const rng = mulberry32(Date.now() + Math.random() * 1000);
-    return {
-      duration:       +ML._lognormal(rng, 2, 1).toFixed(2),
-      src_bytes:      Math.round(ML._lognormal(rng, 6, 1.2)),
-      dst_bytes:      Math.round(ML._lognormal(rng, 5, 1.2)),
-      packet_rate:    +ML._lognormal(rng, 3, 0.7).toFixed(2),
-      byte_rate:      +ML._lognormal(rng, 7, 1.0).toFixed(2),
-      failed_logins:  rng() < 0.12 ? 1 : 0,
-      num_connections: Math.max(1, Math.round(ML._gauss(rng, 8, 3))),
-      syn_ratio:      +ML._beta(rng, 2, 5).toFixed(3),
-      port_entropy:   +(0.5 + rng() * 2).toFixed(2),
-      payload_entropy:+(1.5 + rng() * 3).toFixed(2),
-      ttl_mean:       Math.round(60 + rng() * 8),
-      ttl_std:        +(1 + rng() * 4).toFixed(1),
-    };
-  }
-  // Attack from signature
-  const types = Object.keys(ATTACK_SIGNATURES);
-  const t = types[Math.floor(Math.random() * types.length)];
-  const sig = ATTACK_SIGNATURES[t];
-  const rng = mulberry32(Date.now() + Math.random() * 1000);
-  return {
-    duration:       +ML._range(rng, sig.duration).toFixed(2),
-    src_bytes:      Math.round(ML._range(rng, sig.src_bytes)),
-    dst_bytes:      Math.round(ML._range(rng, sig.dst_bytes)),
-    packet_rate:    +ML._range(rng, sig.packet_rate).toFixed(2),
-    byte_rate:      +ML._range(rng, sig.byte_rate).toFixed(2),
-    failed_logins:  Math.round(ML._range(rng, sig.failed_logins)),
-    num_connections: Math.round(ML._range(rng, sig.num_connections)),
-    syn_ratio:      +ML._range(rng, sig.syn_ratio).toFixed(3),
-    port_entropy:   +ML._range(rng, sig.port_entropy).toFixed(2),
-    payload_entropy:+ML._range(rng, sig.payload_entropy).toFixed(2),
-    ttl_mean:       Math.round(ML._range(rng, sig.ttl_mean)),
-    ttl_std:        +ML._range(rng, sig.ttl_std).toFixed(1),
-    _trueLabel: t,
-  };
-}
-
-function startSimulation() {
-  if (simTimer) return;
-  simTimer = setInterval(() => {
-    if (!ML.ready) return;
-    const record = randomTrafficRecord();
-    const det = ML.detect(record);
-    if (!det) return;
-
-    State.lastInferenceMs = det.inferenceMs;
-    State.modelActivity = Math.min(1, 0.25 + det.anomalyScore * 0.85);
-
-    const node = NODES[Math.floor(Math.random() * NODES.length)];
-    node.traffic++;
-    if (det.isThreat) node.threats++;
-
-    State.stats.total++;
-    if (det.isThreat) {
-      State.stats.threats++;
-      State.threatByType[det.type] = (State.threatByType[det.type] || 0) + 1;
-      State.threatByRegion[node.region] = (State.threatByRegion[node.region] || 0) + 1;
-
-      const threat = {
-        id: 'T-' + Math.random().toString(36).slice(2, 9).toUpperCase(),
-        time: det.timestamp,
-        node: node.id,
-        region: node.region,
-        simulated: true,
-        ...det,
-        record,
-      };
-      State.threats.unshift(threat);
-      if (State.threats.length > 200) State.threats.pop();
-
-      // Auto-create incident for critical/high
-      if (det.severity === 'critical' || det.severity === 'high') {
-        const inc = {
-          id: 'INC-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
-          threatId: threat.id,
-          type: det.type,
-          severity: det.severity,
-          status: 'open',
-          region: node.region,
-          node: node.id,
-          createdAt: det.timestamp,
-          updatedAt: det.timestamp,
-          confidence: det.confidence,
-          simulated: true,
-          history: [{ time: det.timestamp, action: 'auto_created', user: 'system' }],
-          recommendedActions: recommendedActionsFor(det.type),
-        };
-        State.incidents.unshift(inc);
-        if (State.incidents.length > 100) State.incidents.pop();
-      }
-
-      // Auto-block only if explicitly authorized AND role allows
-      if (State.autoBlockEnabled && Auth.current && Auth.current.role === 'admin' && Math.random() < 0.7) {
-        State.stats.blocked++;
-      }
-    } else {
-      State.stats.normal++;
-    }
-
-    State.events.unshift({
-      time: new Date(),
-      node: node.id,
-      type: det.isThreat ? det.type : 'normal',
-      isThreat: det.isThreat,
-      confidence: det.confidence,
-      severity: det.severity,
-      simulated: true,
-    });
-    if (State.events.length > 120) State.events.pop();
-
-    State.trafficHistory.push({ t: Date.now(), total: 1, threat: det.isThreat ? 1 : 0 });
-    if (State.trafficHistory.length > 60) State.trafficHistory.shift();
-
-    State.emit();
-    updateNavStatus();
-  }, 500);
-}
 
 function recommendedActionsFor(type) {
   const map = {
@@ -1357,10 +1412,9 @@ function updateNavStatus() {
 }
 
 /* ============================================================
-   THREAT INTELLIGENCE (local ruleset + optional remote proxy)
+   THREAT INTELLIGENCE
    ============================================================ */
 const ThreatIntel = {
-  // Local IP reputation database (built-in, no external API needed)
   localDb: {
     '185.220.101.0': { rep: 'malicious', source: 'Tor exit node', tags: ['tor','anonymizer'] },
     '45.155.205.0':  { rep: 'malicious', source: 'Known C2 infrastructure', tags: ['c2','botnet'] },
@@ -1371,44 +1425,39 @@ const ThreatIntel = {
     '5.188.206.0':   { rep: 'suspicious', source: 'Botnet C2', tags: ['c2'] },
     '141.98.10.0':   { rep: 'malicious', source: 'Exfiltration staging', tags: ['exfil'] },
   },
-
-  // Optional: proxy through backend if configured
-  vtProxyUrl: null,  // set this to your backend /api/virustotal?ip=...
-
+  vtProxyUrl: null,
   async lookupIP(ip) {
-    // Normalize IP to /24 for local DB matching
-    const parts = ip.split('.');
-    const prefix = parts.slice(0, 3).join('.') + '.0';
-    if (this.localDb[prefix]) {
-      return { ...this.localDb[prefix], ip, source: 'local-db', available: true };
+    const safeIp = String(ip || '').trim();
+    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(safeIp)) {
+      return { ip: safeIp, rep: 'unknown', source: 'invalid-format', available: false,
+               note: 'Please enter a valid IPv4 address' };
     }
+    const parts = safeIp.split('.');
+    const prefix = parts.slice(0, 3).join('.') + '.0';
+    if (this.localDb[prefix]) return { ...this.localDb[prefix], ip: safeIp, source: 'local-db', available: true };
     if (this.vtProxyUrl) {
       try {
-        const r = await fetch(`${this.vtProxyUrl}?ip=${encodeURIComponent(ip)}`);
-        if (r.ok) {
-          const data = await r.json();
-          return { ...data, ip, source: 'virustotal', available: true };
-        }
+        const r = await fetch(`${this.vtProxyUrl}?ip=${encodeURIComponent(safeIp)}`);
+        if (r.ok) { const data = await r.json(); return { ...data, ip: safeIp, source: 'virustotal', available: true }; }
       } catch(e) {
-        return { ip, rep: 'unknown', source: 'virustotal-unavailable', available: false,
+        return { ip: safeIp, rep: 'unknown', source: 'virustotal-unavailable', available: false,
                  note: 'External API unavailable — set vtProxyUrl to a backend with API key' };
       }
     }
-    // Deterministic fallback for unknown IPs
-    const hash = ip.split('.').reduce((a, b) => a + parseInt(b), 0);
+    const hash = parts.reduce((a, b) => a + parseInt(b), 0);
     const rep = hash % 10 < 3 ? 'suspicious' : 'clean';
-    return { ip, rep, source: 'heuristic', tags: [], available: false,
+    return { ip: safeIp, rep, source: 'heuristic', tags: [], available: false,
              note: 'No threat-intel API configured; showing local heuristic' };
   },
 };
 
 /* ============================================================
-   THREE.JS SCENES (unchanged hero, globe, AI core, detection)
+   THREE.JS SCENES
    ============================================================ */
 const HeroScene = (() => {
   let renderer, scene, camera, shieldGroup, ringGroup, particles, composer;
   let mouse = { x: 0, y: 0 }, target = { x: 0, y: 0 };
-  let clock;
+  let clock, paused = false, rafId = null;
   function init() {
     const mount = document.getElementById('hero-scene');
     scene = new THREE.Scene();
@@ -1425,7 +1474,6 @@ const HeroScene = (() => {
     const key = new THREE.PointLight(0x00e5ff, 42, 40, 2); key.position.set(5, 6, 6); scene.add(key);
     const fill = new THREE.PointLight(0x8b5cf6, 30, 40, 2); fill.position.set(-6, -3, 4); scene.add(fill);
     const rim = new THREE.PointLight(0xff2fb9, 18, 40, 2); rim.position.set(0, -5, -6); scene.add(rim);
-
     shieldGroup = new THREE.Group();
     scene.add(shieldGroup);
     const shieldShape = new THREE.Shape();
@@ -1445,7 +1493,6 @@ const HeroScene = (() => {
       transparent: true, opacity: 0.92,
     });
     shieldGroup.add(new THREE.Mesh(shieldGeo, shieldMat));
-
     const coreGeo = new THREE.IcosahedronGeometry(0.55, 2);
     const coreMat = new THREE.MeshStandardMaterial({
       color: 0x00e5ff, emissive: 0x00e5ff, emissiveIntensity: 2.2,
@@ -1454,13 +1501,11 @@ const HeroScene = (() => {
     const core = new THREE.Mesh(coreGeo, coreMat);
     shieldGroup.add(core);
     shieldGroup.userData.core = core;
-
     const wireGeo = new THREE.IcosahedronGeometry(0.85, 1);
     const wireMat = new THREE.MeshBasicMaterial({ color: 0x35f0ff, wireframe: true, transparent: true, opacity: 0.35 });
     const wire = new THREE.Mesh(wireGeo, wireMat);
     shieldGroup.add(wire);
     shieldGroup.userData.wire = wire;
-
     ringGroup = new THREE.Group();
     scene.add(ringGroup);
     const ringConfigs = [
@@ -1478,7 +1523,6 @@ const HeroScene = (() => {
       ringGroup.add(ring);
       ringGroup.userData.rings.push(ring);
     });
-
     const pCount = Quality.particles;
     const pGeo = new THREE.BufferGeometry();
     const pPos = new Float32Array(pCount * 3);
@@ -1503,7 +1547,6 @@ const HeroScene = (() => {
     });
     particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
-
     if (Quality.bloom) {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
@@ -1515,7 +1558,12 @@ const HeroScene = (() => {
       target.y = (e.clientY / innerHeight - 0.5) * 2;
     });
     window.addEventListener('resize', onResize);
-    animate();
+    const mountEl = document.getElementById('hero-scene');
+    if (window.ResizeObserver && mountEl) {
+      const ro = new ResizeObserver(() => onResize());
+      ro.observe(mountEl);
+    }
+    resume();
   }
   function onResize() {
     camera.aspect = innerWidth / innerHeight;
@@ -1524,7 +1572,8 @@ const HeroScene = (() => {
     if (composer) composer.setSize(innerWidth, innerHeight);
   }
   function animate() {
-    requestAnimationFrame(animate);
+    if (paused) { rafId = null; return; }
+    rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
     const dt = Math.min(clock.getDelta(), 0.05);
     mouse.x += (target.x - mouse.x) * 0.05;
@@ -1554,12 +1603,15 @@ const HeroScene = (() => {
     camera.position.y = 0.4 - mouse.y * 0.4;
     if (composer) composer.render(); else renderer.render(scene, camera);
   }
-  return { init, onResize };
+  function pause() { paused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+  function resume() { if (!paused && rafId) return; paused = false; if (!rafId) { if (clock) clock.getDelta(); animate(); } }
+  return { init, onResize, pause, resume };
 })();
 
 const GlobeScene = (() => {
   let renderer, scene, camera, globe, nodeMeshes = [], arcs = [], composer, controls;
   let raycaster, pointer, clock, rafId;
+  let paused = false, clockTime = 0;
   function latLonToVec3(lat, lon, radius) {
     const phi = (90 - lat) * (Math.PI / 180);
     const theta = (lon + 180) * (Math.PI / 180);
@@ -1599,7 +1651,6 @@ const GlobeScene = (() => {
     const wireGeo = new THREE.SphereGeometry(R * 1.005, 36, 24);
     const wireMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.16 });
     globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
-
     const nodeGeo = new THREE.SphereGeometry(0.055, 14, 14);
     nodeMeshes = [];
     NODES.forEach((n, idx) => {
@@ -1611,7 +1662,6 @@ const GlobeScene = (() => {
       globeGroup.add(m);
       nodeMeshes.push(m);
     });
-
     const arcPairs = [];
     for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) if (Math.random() < 0.55) arcPairs.push([i, j]);
     arcPairs.forEach(([i, j]) => {
@@ -1630,7 +1680,6 @@ const GlobeScene = (() => {
       globeGroup.add(line);
       arcs.push({ line, mat, curve, phase: Math.random() });
     });
-
     const starGeo = new THREE.BufferGeometry();
     const starPos = new Float32Array(800 * 3);
     for (let i = 0; i < 800; i++) {
@@ -1646,7 +1695,6 @@ const GlobeScene = (() => {
       color: 0x9bc9ff, size: 0.08, transparent: true, opacity: 0.6,
       blending: THREE.AdditiveBlending, depthWrite: false,
     })));
-
     controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
@@ -1655,18 +1703,30 @@ const GlobeScene = (() => {
     controls.enablePan = false;
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.5;
-
     raycaster = new THREE.Raycaster();
     pointer = new THREE.Vector2();
     renderer.domElement.addEventListener('click', onClick);
-
     if (Quality.bloom) {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
       composer.addPass(new UnrealBloomPass(new THREE.Vector2(rect.width, rect.height), 0.75, 0.6, 0.18));
     }
     clock = new THREE.Clock();
-    animate();
+    clockTime = 0;
+    paused = false;
+    resume();
+    if (window.ResizeObserver && mountEl) {
+      const ro = new ResizeObserver(() => {
+        if (!renderer || !mountEl) return;
+        const r = mountEl.getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) return;
+        renderer.setSize(r.width, r.height);
+        camera.aspect = r.width / r.height;
+        camera.updateProjectionMatrix();
+        if (composer) composer.setSize(r.width, r.height);
+      });
+      ro.observe(mountEl);
+    }
   }
   function onClick(e) {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -1674,14 +1734,14 @@ const GlobeScene = (() => {
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(nodeMeshes);
-    if (hits.length) {
-      window.App && App.showNodeInfo(hits[0].object.userData.node);
-    }
+    if (hits.length) window.App && App.showNodeInfo(hits[0].object.userData.node);
   }
   function animate() {
+    if (paused) { rafId = null; return; }
     rafId = requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
     const dt = Math.min(clock.getDelta(), 0.05);
+    clockTime += dt;
+    const t = clockTime;
     if (globe) globe.rotation.y += dt * 0.06;
     nodeMeshes.forEach(m => {
       const n = m.userData.node;
@@ -1697,6 +1757,13 @@ const GlobeScene = (() => {
     controls.update();
     if (composer) composer.render(); else renderer.render(scene, camera);
   }
+  function pause() { paused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+  function resume() {
+    if (!renderer) return;
+    paused = false;
+    if (clock) clock.getDelta();
+    if (!rafId) animate();
+  }
   function dispose() {
     if (rafId) cancelAnimationFrame(rafId);
     if (renderer) {
@@ -1704,13 +1771,14 @@ const GlobeScene = (() => {
       if (renderer.domElement && renderer.domElement.parentNode)
         renderer.domElement.parentNode.removeChild(renderer.domElement);
     }
-    renderer = null;
+    renderer = null; rafId = null;
   }
-  return { init, dispose };
+  return { init, dispose, pause, resume };
 })();
 
 const AICoreScene = (() => {
   let renderer, scene, camera, group, rings, particles, clock, rafId, composer;
+  let paused = false, clockTime = 0;
   function init(mountEl) {
     if (renderer) dispose();
     scene = new THREE.Scene();
@@ -1782,12 +1850,28 @@ const AICoreScene = (() => {
       composer.addPass(new UnrealBloomPass(new THREE.Vector2(rect.width, rect.height), 0.9, 0.7, 0.15));
     }
     clock = new THREE.Clock();
-    animate();
+    clockTime = 0;
+    paused = false;
+    resume();
+    if (window.ResizeObserver && mountEl) {
+      const ro = new ResizeObserver(() => {
+        if (!renderer || !mountEl) return;
+        const r = mountEl.getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) return;
+        renderer.setSize(r.width, r.height);
+        camera.aspect = r.width / r.height;
+        camera.updateProjectionMatrix();
+        if (composer) composer.setSize(r.width, r.height);
+      });
+      ro.observe(mountEl);
+    }
   }
   function animate() {
+    if (paused) { rafId = null; return; }
     rafId = requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
     const dt = Math.min(clock.getDelta(), 0.05);
+    clockTime += dt;
+    const t = clockTime;
     const activity = State.modelActivity;
     const core = group.userData.core;
     if (core) {
@@ -1811,6 +1895,13 @@ const AICoreScene = (() => {
     group.rotation.y += dt * 0.08;
     if (composer) composer.render(); else renderer.render(scene, camera);
   }
+  function pause() { paused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+  function resume() {
+    if (!renderer) return;
+    paused = false;
+    if (clock) clock.getDelta();
+    if (!rafId) animate();
+  }
   function dispose() {
     if (rafId) cancelAnimationFrame(rafId);
     if (renderer) {
@@ -1818,9 +1909,9 @@ const AICoreScene = (() => {
       if (renderer.domElement && renderer.domElement.parentNode)
         renderer.domElement.parentNode.removeChild(renderer.domElement);
     }
-    renderer = null;
+    renderer = null; rafId = null;
   }
-  return { init, dispose };
+  return { init, dispose, pause, resume };
 })();
 
 /* ============================================================
@@ -1854,25 +1945,34 @@ const App = {
       hero.style.pointerEvents = 'auto';
       heroScene.style.display = 'block';
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      HeroScene.resume();
+      GlobeScene.pause();
+      AICoreScene.pause();
     } else {
       activePage = pageId;
       hero.style.opacity = '0';
       hero.style.pointerEvents = 'none';
       heroScene.style.display = 'none';
+      HeroScene.pause();
       document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.dataset.page === pageId));
       if (pageId === 'globe') {
         setTimeout(() => {
           const el = document.getElementById('globe-scene');
           if (el && !el.dataset.init) { el.dataset.init = '1'; GlobeScene.init(el); }
+          else { GlobeScene.resume(); }
         }, 60);
+      } else {
+        GlobeScene.pause();
       }
       if (pageId === 'xai') {
         setTimeout(() => {
           const el = document.getElementById('aicore-scene');
           if (el && !el.dataset.init) { el.dataset.init = '1'; AICoreScene.init(el); }
+          else { AICoreScene.resume(); }
         }, 60);
+      } else {
+        AICoreScene.pause();
       }
-      // Trigger page-specific updaters
       setTimeout(() => {
         if (pageId === 'dashboard') Updaters.dashboard();
         else if (pageId === 'detect') Updaters.detect();
@@ -1891,9 +1991,9 @@ const App = {
     const el = document.getElementById('node-info');
     if (!el) return;
     el.innerHTML = `
-      <div class="panel-title">NODE · ${node.id}</div>
-      <div class="row" style="margin-bottom:8px">
-        <span class="chip">${node.region}</span>
+      <div class="panel-title">NODE · ${escapeHtml(node.id)}</div>
+      <div class="row" style="margin-bottom:8px;flex-wrap:wrap">
+        <span class="chip">${escapeHtml(node.region)}</span>
         <span class="chip" style="color:var(--red);border-color:rgba(255,51,85,0.4);background:rgba(255,51,85,0.08)">${node.threats} threats</span>
       </div>
       <div class="small muted">Lat ${node.lat.toFixed(2)} · Lon ${node.lon.toFixed(2)}</div>
@@ -1917,7 +2017,9 @@ window.App = App;
    ============================================================ */
 function renderNav() {
   const nav = document.getElementById('navLinks');
-  nav.innerHTML = PAGES.map(p => `<button class="nav-btn" data-page="${p.id}">${p.label}</button>`).join('');
+  nav.innerHTML = PAGES.map((p, i) =>
+    `<button class="nav-btn" data-page="${p.id}" title="Shortcut: ${i + 1}">${p.label}</button>`
+  ).join('');
   nav.querySelectorAll('.nav-btn').forEach(b => { b.onclick = () => App.goto(b.dataset.page); });
 }
 
@@ -1946,7 +2048,6 @@ function renderPageContent(id) {
   }
 }
 
-/* ---------- DASHBOARD ---------- */
 function dashboardHTML() {
   return `
     <div class="page-head">
@@ -1979,17 +2080,14 @@ function dashboardHTML() {
         <div class="panel-title">LIVE EVENT STREAM <span class="sim-pill" style="margin-left:auto">SIMULATED</span></div>
         <div class="feed" id="d-feed"></div>
       </div>
-
       <div class="col-4 card glass">
         <div class="panel-title">THREAT SEVERITY DISTRIBUTION</div>
         <div id="d-breakdown"></div>
       </div>
-
       <div class="col-6 card glass">
         <div class="panel-title">TRAFFIC TIMELINE (60s)</div>
         <div id="d-timeline" style="height:150px"></div>
       </div>
-
       <div class="col-6 card glass">
         <div class="panel-title">TOP THREAT TYPES (ML classified)</div>
         <div id="d-types"></div>
@@ -1998,7 +2096,6 @@ function dashboardHTML() {
   `;
 }
 
-/* ---------- DETECTION ---------- */
 function detectHTML() {
   return `
     <div class="page-head">
@@ -2015,9 +2112,9 @@ function detectHTML() {
       <div class="col-4">
         <div class="card glass" style="margin-bottom:12px">
           <div class="panel-title">ENGINE STATUS</div>
-          <div class="row" style="margin-bottom:10px">
-            <span class="chip">${ML.ready ? '✓ Trained' : 'Training…'}</span>
-            <span class="chip" style="color:var(--green);border-color:rgba(16,255,154,0.4)">${ML.ready ? ML.metrics.accuracy * 100 + '% acc' : '—'}</span>
+          <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+            <span class="chip" id="det-train-chip">Training…</span>
+            <span class="chip" style="color:var(--green);border-color:rgba(16,255,154,0.4)" id="det-acc-chip">—</span>
           </div>
           <div class="stat-value cyan" id="det-infer" style="font-size:20px">0.00ms</div>
           <div class="stat-label">inference latency</div>
@@ -2028,7 +2125,17 @@ function detectHTML() {
         </div>
         <div class="card glass">
           <div class="panel-title">MANUAL TEST</div>
-          <div class="small muted" style="margin-bottom:8px">Run the detector on a custom record:</div>
+          <div class="small muted" style="margin-bottom:8px">Presets:</div>
+          <div class="preset-row" id="mt-presets">
+            <button class="preset-btn" onclick="App._manualPreset('normal')">Normal</button>
+            <button class="preset-btn" onclick="App._manualPreset('ddos')">DDoS</button>
+            <button class="preset-btn" onclick="App._manualPreset('port_scan')">Port Scan</button>
+            <button class="preset-btn" onclick="App._manualPreset('sql_injection')">SQLi</button>
+            <button class="preset-btn" onclick="App._manualPreset('brute_force')">Brute Force</button>
+            <button class="preset-btn" onclick="App._manualPreset('data_exfiltration')">Data Exfil</button>
+            <button class="preset-btn" onclick="App._manualPreset('c2_beacon')">C2 Beacon</button>
+            <button class="preset-btn" onclick="App._manualPreset('botnet')">Botnet</button>
+          </div>
           <div class="form-row">
             <label>port_entropy</label><input id="mt-port" type="number" step="0.1" value="1.5" />
           </div>
@@ -2050,7 +2157,6 @@ function detectHTML() {
   `;
 }
 
-/* ---------- ANALYZER ---------- */
 function analyzerHTML() {
   return `
     <div class="page-head">
@@ -2077,7 +2183,6 @@ function analyzerHTML() {
   `;
 }
 
-/* ---------- INTEL ---------- */
 function intelHTML() {
   return `
     <div class="page-head">
@@ -2105,7 +2210,6 @@ function intelHTML() {
   `;
 }
 
-/* ---------- XAI ---------- */
 function xaiHTML() {
   return `
     <div class="page-head">
@@ -2138,7 +2242,6 @@ function xaiHTML() {
   `;
 }
 
-/* ---------- INCIDENTS ---------- */
 function incidentsHTML() {
   return `
     <div class="page-head">
@@ -2147,7 +2250,7 @@ function incidentsHTML() {
     </div>
     <div class="dash-grid">
       <div class="col-12">
-        <div class="row" style="margin-bottom:10px">
+        <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
           <input id="inc-search" placeholder="Search incidents…" style="max-width:300px" oninput="Updaters.incidents()" />
           <select id="inc-severity" style="max-width:160px" onchange="Updaters.incidents()">
             <option value="">All severities</option>
@@ -2174,7 +2277,6 @@ function incidentsHTML() {
   `;
 }
 
-/* ---------- GLOBE ---------- */
 function globeHTML() {
   return `
     <div class="page-head">
@@ -2199,13 +2301,11 @@ function globeHTML() {
   `;
 }
 
-/* ---------- ML LAB ---------- */
 function modelsHTML() {
-  const m = ML.ready ? ML.metrics : null;
   return `
     <div class="page-head">
       <h1>ML MODEL LABORATORY</h1>
-      <p>Real training metrics on held-out test split · Confusion matrix · Per-class F1</p>
+      <p>Real training metrics on held-out test split · Confusion matrix · Per-class F1 · 3-model comparison</p>
     </div>
     <div class="dash-grid">
       <div class="col-3"><div class="stat">
@@ -2233,26 +2333,25 @@ function modelsHTML() {
         <div class="panel-title">TRAINING METADATA</div>
         <div id="ml-meta"></div>
       </div>
-
       <div class="col-6 card glass">
-        <div class="panel-title">CONFUSION MATRIX (binary: threat vs normal)</div>
+        <div class="row" style="margin-bottom:8px">
+          <div class="panel-title" style="margin-bottom:0">CONFUSION MATRIX</div>
+          <button class="cm-toggle" id="cmToggle" onclick="App._toggleConfusion()">Show 8x8 Multi-class</button>
+        </div>
         <div id="ml-confusion"></div>
       </div>
-
       <div class="col-12 card glass">
         <div class="panel-title">PER-CLASS F1 SCORE</div>
         <div id="ml-perclass"></div>
       </div>
-
       <div class="col-12 card glass">
-        <div class="panel-title">MODEL COMPARISON</div>
+        <div class="panel-title">MODEL COMPARISON (all trained on same split)</div>
         <div id="ml-compare"></div>
       </div>
     </div>
   `;
 }
 
-/* ---------- REPORTS ---------- */
 function reportsHTML() {
   return `
     <div class="page-head">
@@ -2275,6 +2374,19 @@ function reportsHTML() {
         <div class="small muted" style="margin-bottom:12px">Export full model metrics, confusion matrix, feature importance, and test predictions.</div>
         <button class="cta sm primary" onclick="App._exportML()"><span>Download JSON</span></button>
       </div>
+      <div class="col-6 card glass">
+        <div class="panel-title">INCIDENT LOG (CSV / JSON)</div>
+        <div class="small muted" style="margin-bottom:12px">Export every incident with history and recommended actions.</div>
+        <div class="row">
+          <button class="cta sm" onclick="App._exportIncidentsCSV()"><span>Incidents CSV</span></button>
+          <button class="cta sm" onclick="App._exportIncidentsJSON()"><span>Incidents JSON</span></button>
+        </div>
+      </div>
+      <div class="col-6 card glass">
+        <div class="panel-title">ADMIN AUDIT LOG (JSON)</div>
+        <div class="small muted" style="margin-bottom:12px">Export the full audit trail of logins, role-gated actions, and export events.</div>
+        <button class="cta sm" onclick="App._exportAuditJSON()"><span>Audit Log JSON</span></button>
+      </div>
       <div class="col-12 card glass">
         <div class="panel-title">CURRENT STATISTICS</div>
         <div id="rep-stats"></div>
@@ -2283,7 +2395,6 @@ function reportsHTML() {
   `;
 }
 
-/* ---------- ADMIN ---------- */
 function adminHTML() {
   return `
     <div class="page-head">
@@ -2301,12 +2412,16 @@ function adminHTML() {
       </div>
       <div class="col-12 card glass">
         <div class="panel-title">SYSTEM CONTROLS</div>
-        <div class="row" style="margin-bottom:10px">
+        <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
           <span class="small">Auto-block detected threats (admin only, disabled by default):</span>
           <button class="cta sm" id="autoblockBtn" onclick="App._toggleAutoblock()"><span>${State.autoBlockEnabled ? 'ON' : 'OFF'}</span></button>
         </div>
-        <div class="small muted">
+        <div class="small muted" style="margin-bottom:14px">
           ⚠ Automated blocking requires explicit admin authorization. Per the specification, this is disabled by default and must be explicitly enabled.
+        </div>
+        <div class="row">
+          <span class="small">Clear all simulation data (events, threats, incidents, node counters):</span>
+          <button class="cta sm" onclick="App._resetData()"><span>Reset Simulation Data</span></button>
         </div>
       </div>
     </div>
@@ -2316,6 +2431,8 @@ function adminHTML() {
 /* ============================================================
    PAGE UPDATERS
    ============================================================ */
+let confusionViewMode = 'binary';
+
 const Updaters = {
   dashboard() {
     const total = document.getElementById('d-total');
@@ -2325,20 +2442,17 @@ const Updaters = {
     const openCrit = State.incidents.filter(i => i.status !== 'resolved' && (i.severity === 'critical' || i.severity === 'high')).length;
     document.getElementById('d-critical').textContent = openCrit;
     document.getElementById('d-activity').textContent = State.lastInferenceMs.toFixed(2) + 'ms';
-
     const feed = document.getElementById('d-feed');
     if (feed) {
       feed.innerHTML = State.events.slice(0, 30).map(e => `
         <div class="feed-row ${e.isThreat ? 'threat' : ''}">
           <span class="time">${e.time.toLocaleTimeString().slice(0,8)}</span>
-          <span class="ftype">${e.type}</span>
-          <span class="muted">${e.node}</span>
+          <span class="ftype">${escapeHtml(e.type)}</span>
+          <span class="muted">${escapeHtml(e.node)}</span>
           <span>${e.isThreat ? `<span class="badge ${e.severity === 'critical' ? 'crit' : e.severity === 'high' ? 'high' : 'med'}">${Math.round(e.confidence*100)}%</span>` : `<span class="badge ok">normal</span>`}</span>
         </div>
       `).join('');
     }
-
-    // Severity breakdown
     const bd = document.getElementById('d-breakdown');
     if (bd) {
       const sevCounts = { critical: 0, high: 0, medium: 0, low: 0 };
@@ -2353,8 +2467,6 @@ const Updaters = {
         </div>
       `).join('');
     }
-
-    // Timeline
     const tl = document.getElementById('d-timeline');
     if (tl) {
       const hist = State.trafficHistory;
@@ -2368,15 +2480,13 @@ const Updaters = {
         }).join('')}
       </svg>`;
     }
-
-    // Threat types
     const types = document.getElementById('d-types');
     if (types) {
       const entries = Object.entries(State.threatByType).sort((a,b) => b[1]-a[1]).slice(0, 8);
       const max = Math.max(1, ...entries.map(e => e[1]));
       types.innerHTML = entries.map(([t, c]) => `
         <div class="bar-row">
-          <span class="lbl">${t}</span>
+          <span class="lbl">${escapeHtml(t)}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%;background:linear-gradient(90deg,#ff3355,#ff2fb9)"></div></div>
           <span class="bar-val" style="color:var(--red)">${c}</span>
         </div>
@@ -2388,22 +2498,30 @@ const Updaters = {
     const inf = document.getElementById('det-infer');
     if (!inf) return;
     inf.textContent = State.lastInferenceMs.toFixed(2) + 'ms';
+    // Update training/accuracy chips
+    const trainChip = document.getElementById('det-train-chip');
+    const accChip = document.getElementById('det-acc-chip');
+    if (trainChip && ML.ready) trainChip.textContent = '✓ Trained';
+    if (accChip && ML.ready && ML.metrics && ML.metrics.accuracy != null) {
+      accChip.textContent = (ML.metrics.accuracy * 100).toFixed(1) + '% acc';
+    }
     const recent = State.events.slice(0, 30);
     const normal = recent.filter(e => !e.isThreat).length;
     const threat = recent.filter(e => e.isThreat).length;
     const total = Math.max(1, recent.length);
     const nP = Math.round(normal/total*100), tP = Math.round(threat/total*100);
-    document.getElementById('det-normal').style.width = nP + '%';
-    document.getElementById('det-threat').style.width = tP + '%';
+    const dn = document.getElementById('det-normal');
+    const dt = document.getElementById('det-threat');
+    if (dn) dn.style.width = nP + '%';
+    if (dt) dt.style.width = tP + '%';
     document.getElementById('det-normal-v').textContent = nP + '%';
     document.getElementById('det-threat-v').textContent = tP + '%';
-
     const feed = document.getElementById('det-feed');
     if (feed) {
       feed.innerHTML = State.threats.slice(0, 20).map(t => `
         <div class="feed-row threat" onclick="App._showThreat('${t.id}')" style="cursor:pointer">
           <span class="time">${new Date(t.time).toLocaleTimeString().slice(0,8)}</span>
-          <span class="ftype">${t.type}</span>
+          <span class="ftype">${escapeHtml(t.type)}</span>
           <span class="muted">score ${t.anomalyScore.toFixed(2)}</span>
           <span><span class="badge ${t.severity === 'critical' ? 'crit' : t.severity === 'high' ? 'high' : 'med'}">${Math.round(t.confidence*100)}%</span></span>
         </div>
@@ -2416,21 +2534,20 @@ const Updaters = {
     if (iocs) {
       iocs.innerHTML = State.threats.slice(0, 20).map(t => `
         <div class="feed-row threat">
-          <span class="time">${t.id}</span>
-          <span class="ftype">${t.type}</span>
-          <span class="muted">${t.severity || '—'}</span>
+          <span class="time">${escapeHtml(t.id)}</span>
+          <span class="ftype">${escapeHtml(t.type)}</span>
+          <span class="muted">${escapeHtml(t.severity || '—')}</span>
           <span><span class="badge ${t.severity === 'critical' ? 'crit' : t.severity === 'high' ? 'high' : 'med'}">${Math.round(t.confidence*100)}%</span></span>
         </div>
       `).join('') || '<div class="small muted">No indicators yet.</div>';
     }
-
     const matrix = document.getElementById('intel-matrix');
     if (matrix) {
       const types = THREAT_TYPES.filter(t => t !== 'normal');
       matrix.innerHTML = types.map(t => {
         const count = State.threatByType[t] || 0;
         return `<div class="col-4 card glass" style="padding:12px">
-          <div class="panel-title" style="margin-bottom:4px">${t}</div>
+          <div class="panel-title" style="margin-bottom:4px">${escapeHtml(t)}</div>
           <div class="stat-value red" style="font-size:20px">${count}</div>
           <div class="stat-label">detections</div>
         </div>`;
@@ -2446,7 +2563,7 @@ const Updaters = {
       const entries = Object.entries(ML.featureImportance).sort((a,b) => b[1] - a[1]);
       imp.innerHTML = entries.map(([f, v]) => `
         <div class="bar-row">
-          <span class="lbl">${f}</span>
+          <span class="lbl">${escapeHtml(f)}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${v*100}%;background:linear-gradient(90deg,#00e5ff,#8b5cf6)"></div></div>
           <span class="bar-val" style="color:var(--cyan-2)">${v.toFixed(3)}</span>
         </div>
@@ -2457,7 +2574,7 @@ const Updaters = {
       exps.innerHTML = State.threats.slice(0, 8).map(t => `
         <div class="feed-row threat" onclick="App._showThreat('${t.id}')" style="cursor:pointer">
           <span class="time">${new Date(t.time).toLocaleTimeString().slice(0,8)}</span>
-          <span class="ftype">${t.type}</span>
+          <span class="ftype">${escapeHtml(t.type)}</span>
           <span class="muted">${t.confidence.toFixed(2)}</span>
           <span><span class="badge crit">view</span></span>
         </div>
@@ -2479,11 +2596,11 @@ const Updaters = {
     });
     log.innerHTML = list.map(i => `
       <div class="feed-row threat" onclick="App._showIncident('${i.id}')" style="cursor:pointer;grid-template-columns:80px 1fr 80px 90px 70px">
-        <span class="time">${i.id}</span>
-        <span class="ftype">${i.type}</span>
-        <span class="muted">${i.region || '—'}</span>
-        <span><span class="badge ${i.severity === 'critical' ? 'crit' : i.severity === 'high' ? 'high' : i.severity === 'medium' ? 'med' : 'low'}">${i.severity.toUpperCase()}</span></span>
-        <span><span class="badge ${i.status === 'open' ? 'crit' : i.status === 'investigating' ? 'warn' : 'ok'}">${i.status}</span></span>
+        <span class="time">${escapeHtml(i.id)}</span>
+        <span class="ftype">${escapeHtml(i.type)}</span>
+        <span class="muted">${escapeHtml(i.region || '—')}</span>
+        <span><span class="badge ${i.severity === 'critical' ? 'crit' : i.severity === 'high' ? 'high' : i.severity === 'medium' ? 'med' : 'low'}">${escapeHtml(i.severity).toUpperCase()}</span></span>
+        <span><span class="badge ${i.status === 'open' ? 'crit' : i.status === 'investigating' ? 'warn' : 'ok'}">${escapeHtml(i.status)}</span></span>
       </div>
     `).join('') || '<div class="small muted">No incidents match the filter.</div>';
   },
@@ -2494,7 +2611,7 @@ const Updaters = {
     const totalTraffic = NODES.reduce((a, n) => a + n.traffic, 0);
     const totalThreats = NODES.reduce((a, n) => a + n.threats, 0);
     sum.innerHTML = `
-      <div class="row" style="margin-bottom:8px"><span class="chip">${NODES.length} nodes</span><span class="chip" style="color:var(--red);border-color:rgba(255,51,85,0.4)">${totalThreats} threats</span></div>
+      <div class="row" style="margin-bottom:8px;flex-wrap:wrap"><span class="chip">${NODES.length} nodes</span><span class="chip" style="color:var(--red);border-color:rgba(255,51,85,0.4)">${totalThreats} threats</span></div>
       <div class="small muted">Total traffic events: ${totalTraffic}</div>
       <div class="small muted">Active connections: ${NODES.filter(n => n.traffic > 0).length}</div>
       <div class="small muted" style="margin-top:8px">Drag to rotate · Scroll to zoom · Click nodes</div>
@@ -2509,7 +2626,6 @@ const Updaters = {
     document.getElementById('ml-prec').textContent = (m.precision * 100).toFixed(2) + '%';
     document.getElementById('ml-recall').textContent = (m.recall * 100).toFixed(2) + '%';
     document.getElementById('ml-f1').textContent = (m.f1 * 100).toFixed(2) + '%';
-
     const meta = document.getElementById('ml-meta');
     meta.innerHTML = `
       <div class="bar-row"><span class="lbl">Training size</span><span class="bar-val">${m.trainSize}</span></div>
@@ -2520,58 +2636,70 @@ const Updaters = {
       <div class="bar-row"><span class="lbl">Training time</span><span class="bar-val">${ML.trainingTimeMs.toFixed(0)}ms</span></div>
       <div class="small muted" style="margin-top:10px">Methodology: stratified 80/20 split, scaler fit on train only, no data leakage.</div>
     `;
-
-    // Confusion matrix (binary)
-    const bc = m.binaryCounts;
-    document.getElementById('ml-confusion').innerHTML = `
-      <div class="matrix">
-        <div class="hdr"></div><div class="hdr">Pred Normal</div><div class="hdr">Pred Threat</div>
-        <div class="hdr">Actual Normal</div><div class="cell tn">TN<br><b>${bc.tn}</b></div><div class="cell fp">FP<br><b>${bc.fp}</b></div>
-        <div class="hdr">Actual Threat</div><div class="cell fn">FN<br><b>${bc.fn}</b></div><div class="cell tp">TP<br><b>${bc.tp}</b></div>
-      </div>
-    `;
-
-    // Per-class F1
+    const confEl = document.getElementById('ml-confusion');
+    if (confEl) {
+      if (confusionViewMode === 'binary') {
+        const bc = m.binaryCounts;
+        confEl.innerHTML = `
+          <div class="matrix" style="grid-template-columns: auto 1fr 1fr;">
+            <div class="hdr"></div><div class="hdr">Pred Normal</div><div class="hdr">Pred Threat</div>
+            <div class="hdr">Actual Normal</div><div class="cell tn">TN<br><b>${bc.tn}</b></div><div class="cell fp">FP<br><b>${bc.fp}</b></div>
+            <div class="hdr">Actual Threat</div><div class="cell fn">FN<br><b>${bc.fn}</b></div><div class="cell tp">TP<br><b>${bc.tp}</b></div>
+          </div>
+        `;
+      } else {
+        const cm = m.confusionMatrix;
+        const classes = Object.keys(cm);
+        const N = classes.length;
+        let html = `<div class="matrix" style="grid-template-columns: 70px repeat(${N}, 1fr); font-size: 8.5px;">`;
+        html += `<div class="hdr"></div>`;
+        classes.forEach(c => { html += `<div class="hdr" style="writing-mode:vertical-rl;padding:4px 2px">${escapeHtml(c.slice(0,8))}</div>`; });
+        classes.forEach(actual => {
+          html += `<div class="hdr">${escapeHtml(actual.slice(0,8))}</div>`;
+          classes.forEach(pred => {
+            const v = cm[actual][pred];
+            const isDiag = actual === pred;
+            const cls = isDiag ? (actual === 'normal' ? 'tn' : 'tp') : (v > 5 ? 'fp' : '');
+            html += `<div class="cell ${cls}" style="${isDiag ? '' : v > 5 ? '' : 'background:rgba(255,255,255,0.02)'}"><b>${v}</b></div>`;
+          });
+        });
+        html += `</div>`;
+        confEl.innerHTML = html;
+      }
+    }
     const pc = document.getElementById('ml-perclass');
-    const entries = Object.entries(m.perClassF1).sort((a,b) => b[1] - a[1]);
-    pc.innerHTML = entries.map(([c, f1]) => `
-      <div class="bar-row">
-        <span class="lbl">${c}</span>
-        <div class="bar-track"><div class="bar-fill" style="width:${f1*100}%;background:linear-gradient(90deg,#00e5ff,#8b5cf6)"></div></div>
-        <span class="bar-val" style="color:var(--cyan-2)">${(f1*100).toFixed(1)}%</span>
-      </div>
-    `).join('');
-
-    // Model comparison (would come from backend in production)
-    document.getElementById('ml-compare').innerHTML = `
-      <table>
-        <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+    if (pc) {
+      const entries = Object.entries(m.perClassF1).sort((a,b) => b[1] - a[1]);
+      pc.innerHTML = entries.map(([c, f1]) => `
+        <div class="bar-row">
+          <span class="lbl">${escapeHtml(c)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${f1*100}%;background:linear-gradient(90deg,#00e5ff,#8b5cf6)"></div></div>
+          <span class="bar-val" style="color:var(--cyan-2)">${(f1*100).toFixed(1)}%</span>
+        </div>
+      `).join('');
+    }
+    const comp = document.getElementById('ml-compare');
+    if (comp && ML.modelComparison) {
+      const rows = Object.entries(ML.modelComparison).map(([name, r]) => `
         <tr>
-          <td>Ensemble (RF-inspired)</td>
-          <td style="color:var(--green)">${(m.accuracy*100).toFixed(2)}%</td>
-          <td>${(m.precision*100).toFixed(2)}%</td>
-          <td>${(m.recall*100).toFixed(2)}%</td>
-          <td>${(m.f1*100).toFixed(2)}%</td>
+          <td>${escapeHtml(name)}</td>
+          <td style="color:var(--green)">${(r.accuracy*100).toFixed(2)}%</td>
+          <td>${(r.precision*100).toFixed(2)}%</td>
+          <td>${(r.recall*100).toFixed(2)}%</td>
+          <td>${(r.f1*100).toFixed(2)}%</td>
+          <td>${r.rocAuc.toFixed(4)}</td>
         </tr>
-        <tr>
-          <td>IsolationForest (anomaly only)</td>
-          <td class="muted">—</td>
-          <td class="muted">—</td>
-          <td class="muted">—</td>
-          <td class="muted">unsupervised</td>
-        </tr>
-        <tr>
-          <td>LogisticRegression (baseline)</td>
-          <td class="muted">—</td>
-          <td class="muted">—</td>
-          <td class="muted">—</td>
-          <td class="muted">trained for comparison</td>
-        </tr>
-      </table>
-      <div class="small muted" style="margin-top:10px">
-        Full multi-model comparison with XGBoost/RF/LR metrics requires backend training — see README for the Python training script.
-      </div>
-    `;
+      `).join('');
+      comp.innerHTML = `
+        <table>
+          <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+          ${rows}
+        </table>
+        <div class="small muted" style="margin-top:10px">
+          All three models evaluated on the same held-out test split (${m.testSize} samples). IsolationForest is unsupervised (threshold 0.55). Ensemble and LogisticRegression use supervised training.
+        </div>
+      `;
+    }
   },
 
   reports() {
@@ -2591,24 +2719,58 @@ const Updaters = {
     const users = document.getElementById('admin-users');
     if (users) {
       const roleColors = { admin: 'var(--red)', analyst: 'var(--amber)', viewer: 'var(--cyan-2)' };
+      const canManage = Auth.current && Auth.current.role === 'admin';
       users.innerHTML = Object.entries(Auth.users).map(([u, rec]) => `
-        <div class="feed-row" style="grid-template-columns:1fr 100px">
-          <span class="ftype">${u}</span>
-          <span><span class="badge" style="color:${roleColors[rec.role]};border-color:${roleColors[rec.role]}">${rec.role.toUpperCase()}</span></span>
+        <div class="feed-row" style="grid-template-columns:1fr 90px ${canManage ? 'auto' : '0px'};gap:6px">
+          <span class="ftype">${escapeHtml(u)}</span>
+          <span><span class="badge" style="color:${roleColors[rec.role]};border-color:${roleColors[rec.role]}">${escapeHtml(rec.role).toUpperCase()}</span></span>
+          <span style="white-space:nowrap">
+            ${canManage ? `
+              <button class="preset-btn role-admin" onclick="App._setUserRole('${escapeHtml(u)}','admin')" title="Promote to admin">A</button>
+              <button class="preset-btn role-analyst" onclick="App._setUserRole('${escapeHtml(u)}','analyst')" title="Set to analyst">N</button>
+              <button class="preset-btn role-viewer" onclick="App._setUserRole('${escapeHtml(u)}','viewer')" title="Set to viewer">V</button>
+            ` : ''}
+          </span>
         </div>
       `).join('');
+      if (!canManage) {
+        users.innerHTML += `<div class="xs muted" style="margin-top:8px">Sign in as admin to manage user roles.</div>`;
+      }
     }
     const audit = document.getElementById('admin-audit');
     if (audit) {
       audit.innerHTML = Auth.auditLog.slice(0, 50).map(a => `
         <div class="feed-row" style="grid-template-columns:70px 80px 1fr">
           <span class="time">${new Date(a.time).toLocaleTimeString().slice(0,8)}</span>
-          <span class="ftype">${a.user}</span>
-          <span class="muted">${a.action}${a.detail ? ' · ' + a.detail : ''}</span>
+          <span class="ftype">${escapeHtml(a.user)}</span>
+          <span class="muted">${escapeHtml(a.action)}${a.detail ? ' · ' + escapeHtml(a.detail) : ''}</span>
         </div>
       `).join('') || '<div class="small muted">No audit entries yet.</div>';
     }
+    const btn = document.getElementById('autoblockBtn');
+    if (btn) btn.innerHTML = `<span>${State.autoBlockEnabled ? 'ON' : 'OFF'}</span>`;
   },
+};
+
+/* ---------- Confusion matrix toggle ---------- */
+App._toggleConfusion = function() {
+  confusionViewMode = confusionViewMode === 'binary' ? 'multi' : 'binary';
+  const btn = document.getElementById('cmToggle');
+  if (btn) btn.textContent = confusionViewMode === 'binary' ? 'Show 8x8 Multi-class' : 'Show 2x2 Binary';
+  Updaters.models();
+};
+
+/* ---------- User role management ---------- */
+App._setUserRole = function(username, role) {
+  if (!Auth.requireRole('admin')) return;
+  if (!Auth.users[username]) return;
+  const prev = Auth.users[username].role;
+  if (prev === role) { App.toast(`${username} already ${role}`); return; }
+  Auth.users[username].role = role;
+  Auth._save();
+  Auth._audit('role_change', `user=${username} ${prev}→${role}`);
+  App.toast(`${username} → ${role}`);
+  Updaters.admin();
 };
 
 /* ---------- Threat detail ---------- */
@@ -2619,17 +2781,17 @@ App._showThreat = function(id) {
   if (det) {
     det.innerHTML = `
       <div class="row" style="margin-bottom:8px;flex-wrap:wrap">
-        <span class="chip" style="color:var(--red);border-color:rgba(255,51,85,0.4)">${t.type}</span>
-        <span class="chip">${t.id}</span>
+        <span class="chip" style="color:var(--red);border-color:rgba(255,51,85,0.4)">${escapeHtml(t.type)}</span>
+        <span class="chip">${escapeHtml(t.id)}</span>
         <span class="chip" style="color:var(--amber);border-color:rgba(255,176,32,0.4)">confidence ${Math.round(t.confidence*100)}%</span>
         <span class="chip">anomaly ${t.anomalyScore.toFixed(3)}</span>
-        <span class="chip" style="color:var(--red)">severity ${t.severity}</span>
+        <span class="chip" style="color:var(--red)">severity ${escapeHtml(t.severity)}</span>
       </div>
       <b>AI Reasoning:</b>
       <ul style="margin:8px 0 0 18px">
-        ${t.explanation.map(e => `<li>${e.text}</li>`).join('')}
+        ${t.explanation.map(e => `<li>${escapeHtml(e.text)}</li>`).join('')}
       </ul>
-      <div class="small muted" style="margin-top:8px">Inference: ${t.inferenceMs}ms · Node: ${t.node || '—'} · Region: ${t.region || '—'} · Model: ${t.model}</div>
+      <div class="small muted" style="margin-top:8px">Inference: ${t.inferenceMs}ms · Node: ${escapeHtml(t.node || '—')} · Region: ${escapeHtml(t.region || '—')} · Model: ${escapeHtml(t.model)}</div>
     `;
   }
   App.goto('detect');
@@ -2643,32 +2805,32 @@ App._showIncident = function(id) {
   modal.className = 'modal-bg show';
   modal.innerHTML = `
     <div class="modal">
-      <h2>Incident ${inc.id}</h2>
+      <h2>Incident ${escapeHtml(inc.id)}</h2>
       <div class="row" style="margin-bottom:12px;flex-wrap:wrap">
-        <span class="chip" style="color:var(--red)">${inc.type}</span>
-        <span class="chip">${inc.severity}</span>
-        <span class="chip">${inc.status}</span>
-        <span class="chip">${inc.region || '—'}</span>
+        <span class="chip" style="color:var(--red)">${escapeHtml(inc.type)}</span>
+        <span class="chip">${escapeHtml(inc.severity)}</span>
+        <span class="chip">${escapeHtml(inc.status)}</span>
+        <span class="chip">${escapeHtml(inc.region || '—')}</span>
       </div>
       <div class="small muted" style="margin-bottom:12px">
         Created: ${new Date(inc.createdAt).toLocaleString()}<br>
-        Threat ID: ${inc.threatId} · Confidence: ${Math.round(inc.confidence*100)}%
+        Threat ID: ${escapeHtml(inc.threatId)} · Confidence: ${Math.round(inc.confidence*100)}%
       </div>
       <div class="panel-title">RECOMMENDED ACTIONS</div>
       <ul class="small" style="margin:0 0 12px 18px;line-height:1.8">
-        ${inc.recommendedActions.map(a => `<li>${a}</li>`).join('')}
+        ${inc.recommendedActions.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
       </ul>
       <div class="panel-title">HISTORY</div>
       <div class="feed" style="max-height:120px;margin-bottom:12px">
         ${inc.history.map(h => `
           <div class="feed-row" style="grid-template-columns:70px 90px 1fr">
             <span class="time">${new Date(h.time).toLocaleTimeString().slice(0,8)}</span>
-            <span class="ftype">${h.action}</span>
-            <span class="muted">${h.user}</span>
+            <span class="ftype">${escapeHtml(h.action)}</span>
+            <span class="muted">${escapeHtml(h.user)}</span>
           </div>
         `).join('')}
       </div>
-      <div class="row">
+      <div class="row" style="flex-wrap:wrap">
         <button class="cta sm" onclick="App._updateIncident('${inc.id}', 'investigating')"><span>Mark Investigating</span></button>
         <button class="cta sm" onclick="App._updateIncident('${inc.id}', 'resolved')"><span>Mark Resolved</span></button>
         <div class="spacer"></div>
@@ -2692,7 +2854,25 @@ App._updateIncident = function(id, status) {
   Updaters.incidents();
 };
 
-/* ---------- Manual test ---------- */
+/* ---------- Manual test presets ---------- */
+App._manualPreset = function(type) {
+  const presets = {
+    normal:        { port: 1.2, syn: 0.2, pay: 2.5 },
+    ddos:          { port: 1.2, syn: 0.9, pay: 1.5 },
+    port_scan:     { port: 3.6, syn: 0.85, pay: 1.0 },
+    sql_injection: { port: 2.9, syn: 0.2, pay: 6.4 },
+    brute_force:   { port: 1.8, syn: 0.4, pay: 3.2 },
+    data_exfiltration: { port: 1.5, syn: 0.1, pay: 4.0 },
+    c2_beacon:     { port: 0.8, syn: 0.05, pay: 1.2 },
+    botnet:        { port: 2.4, syn: 0.6, pay: 3.0 },
+  };
+  const p = presets[type] || presets.normal;
+  document.getElementById('mt-port').value = p.port;
+  document.getElementById('mt-syn').value = p.syn;
+  document.getElementById('mt-pay').value = p.pay;
+  App._manualTest();
+};
+
 App._manualTest = function() {
   if (!ML.ready) { App.toast('Model still training'); return; }
   const record = {
@@ -2707,14 +2887,14 @@ App._manualTest = function() {
   const el = document.getElementById('mt-result');
   el.style.display = 'block';
   el.innerHTML = `
-    <div class="row" style="margin-bottom:6px">
-      <span class="chip" style="color:${det.isThreat ? 'var(--red)' : 'var(--green)'}">${det.type}</span>
+    <div class="row" style="margin-bottom:6px;flex-wrap:wrap">
+      <span class="chip" style="color:${det.isThreat ? 'var(--red)' : 'var(--green)'}">${escapeHtml(det.type)}</span>
       <span class="chip">confidence ${Math.round(det.confidence*100)}%</span>
       <span class="chip">anomaly ${det.anomalyScore.toFixed(3)}</span>
     </div>
     <b>Explanation:</b>
     <ul style="margin:6px 0 0 18px;font-size:10.5px">
-      ${det.explanation.map(e => `<li>${e.text}</li>`).join('')}
+      ${det.explanation.map(e => `<li>${escapeHtml(e.text)}</li>`).join('')}
     </ul>
     <div class="xs muted" style="margin-top:6px">Inference: ${det.inferenceMs}ms</div>
   `;
@@ -2733,10 +2913,9 @@ App._analyzeCSV = async function() {
     const text = await file.text();
     const lines = text.trim().split(/\r?\n/);
     const headers = lines[0].split(',').map(h => h.trim());
-    // Validate required columns
     const missing = FEATURES.filter(f => !headers.includes(f));
     if (missing.length) {
-      status.innerHTML = `<span style="color:var(--red)">Missing columns: ${missing.join(', ')}</span>`;
+      status.innerHTML = `<span style="color:var(--red)">Missing columns: ${escapeHtml(missing.join(', '))}</span>`;
       return;
     }
     const rows = lines.slice(1).map(l => {
@@ -2757,19 +2936,19 @@ App._analyzeCSV = async function() {
         <span class="chip">${rows.length} rows analyzed</span>
         <span class="chip" style="color:var(--green)">${normal} normal</span>
         <span class="chip" style="color:var(--red)">${threats.length} threats</span>
-        <button class="cta sm" onclick="App._downloadCSV(${JSON.stringify(JSON.stringify(results_arr)).replace(/"/g, '&quot;')})"><span>Download Results CSV</span></button>
+        <button class="cta sm" onclick="App._downloadCSV()"><span>Download Results CSV</span></button>
       </div>
       <div class="panel-title">THREAT BREAKDOWN</div>
       ${Object.entries(typeCounts).sort((a,b) => b[1]-a[1]).map(([t, c]) => `
-        <div class="bar-row"><span class="lbl">${t}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/Math.max(1, threats.length))*100}%;background:linear-gradient(90deg,#ff3355,#ff2fb9)"></div></div><span class="bar-val" style="color:var(--red)">${c}</span></div>
+        <div class="bar-row"><span class="lbl">${escapeHtml(t)}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/Math.max(1, threats.length))*100}%;background:linear-gradient(90deg,#ff3355,#ff2fb9)"></div></div><span class="bar-val" style="color:var(--red)">${c}</span></div>
       `).join('') || '<div class="small muted">No threats detected</div>'}
       <div class="panel-title" style="margin-top:14px">FIRST 20 THREATS</div>
       <div class="feed" style="max-height:240px">
         ${threats.slice(0, 20).map(t => `
           <div class="feed-row threat">
             <span class="time">Row ${t._row}</span>
-            <span class="ftype">${t.type}</span>
-            <span class="muted">${t.severity}</span>
+            <span class="ftype">${escapeHtml(t.type)}</span>
+            <span class="muted">${escapeHtml(t.severity)}</span>
             <span><span class="badge crit">${Math.round(t.confidence*100)}%</span></span>
           </div>
         `).join('') || '<div class="small muted">None</div>'}
@@ -2779,18 +2958,19 @@ App._analyzeCSV = async function() {
     status.innerHTML = `<span style="color:var(--green)">✓ Analysis complete — ${rows.length} rows</span>`;
     Auth._audit('csv_analyze', `file=${file.name} rows=${rows.length} threats=${threats.length}`);
   } catch(e) {
-    status.innerHTML = `<span style="color:var(--red)">Error: ${e.message}</span>`;
+    status.innerHTML = `<span style="color:var(--red)">Error: ${escapeHtml(e.message)}</span>`;
   }
 };
 
-App._downloadCSV = function(json) {
-  let data;
-  try { data = typeof json === 'string' ? JSON.parse(json) : json; } catch(e) { data = window._lastCSVResults || []; }
+App._downloadCSV = function() {
+  const data = window._lastCSVResults || [];
+  if (!data.length) { App.toast('No results to download'); return; }
   const headers = ['row', 'type', 'confidence', 'anomalyScore', 'severity', 'inferenceMs'];
   const csv = [headers.join(',')].concat(
     data.map(r => headers.map(h => {
       const key = h === 'row' ? '_row' : h;
-      return typeof r[key] === 'number' ? r[key].toFixed(4) : r[key];
+      const v = r[key];
+      return typeof v === 'number' ? v.toFixed(4) : (v || '');
     }).join(','))
   ).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
@@ -2811,13 +2991,13 @@ App._lookupIP = async function() {
   const result = await ThreatIntel.lookupIP(ip);
   const repColors = { malicious: 'var(--red)', suspicious: 'var(--amber)', clean: 'var(--green)', unknown: 'var(--muted)' };
   el.innerHTML = `
-    <div class="row" style="margin-bottom:8px">
-      <span class="chip">${ip}</span>
-      <span class="chip" style="color:${repColors[result.rep] || 'var(--muted)'};border-color:${repColors[result.rep] || 'var(--muted)'}">${result.rep}</span>
-      <span class="chip">${result.source}</span>
+    <div class="row" style="margin-bottom:8px;flex-wrap:wrap">
+      <span class="chip">${escapeHtml(ip)}</span>
+      <span class="chip" style="color:${repColors[result.rep] || 'var(--muted)'};border-color:${repColors[result.rep] || 'var(--muted)'}">${escapeHtml(result.rep)}</span>
+      <span class="chip">${escapeHtml(result.source)}</span>
     </div>
-    ${result.tags && result.tags.length ? `<div class="small muted">Tags: ${result.tags.join(', ')}</div>` : ''}
-    ${result.note ? `<div class="xs muted" style="margin-top:8px;padding:8px;background:rgba(255,176,32,0.06);border-radius:6px">ℹ ${result.note}</div>` : ''}
+    ${result.tags && result.tags.length ? `<div class="small muted">Tags: ${escapeHtml(result.tags.join(', '))}</div>` : ''}
+    ${result.note ? `<div class="xs muted" style="margin-top:8px;padding:8px;background:rgba(255,176,32,0.06);border-radius:6px">ℹ ${escapeHtml(result.note)}</div>` : ''}
   `;
   Auth._audit('ip_lookup', `ip=${ip} rep=${result.rep}`);
 };
@@ -2848,6 +3028,7 @@ App._exportML = function() {
     model: 'ensemble+isoforest+v1',
     trainingTimeMs: ML.trainingTimeMs,
     metrics: ML.metrics,
+    modelComparison: ML.modelComparison,
     featureImportance: ML.featureImportance,
     featureSchema: FEATURES,
     threatTypes: THREAT_TYPES,
@@ -2863,8 +3044,49 @@ App._exportML = function() {
   Auth._audit('export_ml', '');
 };
 
+App._exportIncidentsCSV = function() {
+  if (!State.incidents.length) { App.toast('No incidents to export'); return; }
+  const headers = ['id', 'type', 'severity', 'status', 'region', 'node', 'createdAt', 'updatedAt', 'confidence', 'threatId'];
+  const csv = [headers.join(',')].concat(
+    State.incidents.map(i => headers.map(h => {
+      const v = i[h];
+      return typeof v === 'number' ? v.toFixed(4) : (v || '');
+    }).join(','))
+  ).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `cybershield-incidents-${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  App.toast(`Exported ${State.incidents.length} incidents`);
+  Auth._audit('export_incidents_csv', `count=${State.incidents.length}`);
+};
+
+App._exportIncidentsJSON = function() {
+  if (!State.incidents.length) { App.toast('No incidents to export'); return; }
+  const blob = new Blob([JSON.stringify(State.incidents, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `cybershield-incidents-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  App.toast(`Exported ${State.incidents.length} incidents`);
+  Auth._audit('export_incidents_json', `count=${State.incidents.length}`);
+};
+
+App._exportAuditJSON = function() {
+  const blob = new Blob([JSON.stringify(Auth.auditLog, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `cybershield-audit-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  App.toast(`Exported ${Auth.auditLog.length} audit entries`);
+  Auth._audit('export_audit', '');
+};
+
 App._exportPDF = function() {
-  // Generate a simple HTML-to-print PDF via window.print (browser save-as-PDF)
   const m = ML.metrics;
   const html = `
     <html><head><title>CyberShield AI — Security Report</title>
@@ -2901,6 +3123,13 @@ App._exportPDF = function() {
         <tr><td>ROC-AUC</td><td>${m.rocAuc.toFixed(4)}</td></tr>
         <tr><td>Test set size</td><td>${m.testSize}</td></tr>
       </table>
+      <h2>3-Model Comparison</h2>
+      <table>
+        <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+        ${ML.modelComparison ? Object.entries(ML.modelComparison).map(([name, r]) => `
+          <tr><td>${name}</td><td>${(r.accuracy*100).toFixed(2)}%</td><td>${(r.precision*100).toFixed(2)}%</td><td>${(r.recall*100).toFixed(2)}%</td><td>${(r.f1*100).toFixed(2)}%</td><td>${r.rocAuc.toFixed(4)}</td></tr>
+        `).join('') : ''}
+      </table>
       <h2>Threat Breakdown by Type</h2>
       <table>
         <tr><th>Threat Type</th><th>Count</th></tr>
@@ -2934,38 +3163,120 @@ App._exportPDF = function() {
 App._toggleAutoblock = function() {
   if (!Auth.requireRole('admin')) return;
   State.autoBlockEnabled = !State.autoBlockEnabled;
-  document.getElementById('autoblockBtn').innerHTML = `<span>${State.autoBlockEnabled ? 'ON' : 'OFF'}</span>`;
+  const btn = document.getElementById('autoblockBtn');
+  if (btn) btn.innerHTML = `<span>${State.autoBlockEnabled ? 'ON' : 'OFF'}</span>`;
   Auth._audit('autoblock_toggle', `enabled=${State.autoBlockEnabled}`);
   App.toast(`Auto-block ${State.autoBlockEnabled ? 'ENABLED' : 'DISABLED'} — requires explicit admin action`);
 };
+
+/* ---------- Reset simulation data ---------- */
+App._resetData = function() {
+  if (!Auth.requireRole('admin')) return;
+  State.events = [];
+  State.threats = [];
+  State.incidents = [];
+  State.stats = { total: 0, threats: 0, blocked: 0, normal: 0 };
+  State.trafficHistory = [];
+  State.threatByType = {};
+  State.threatByRegion = {};
+  State.modelActivity = 0;
+  State.lastInferenceMs = 0;
+  NODES.forEach(n => { n.traffic = 0; n.threats = 0; });
+  Auth._audit('reset_data', 'all simulation state cleared');
+  App.toast('Simulation data reset');
+  State.emit();
+  updateNavStatus();
+  Updaters.admin();
+};
+
+/* ============================================================
+   GLOBAL SHORTCUTS
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-bg.show').forEach(m => m.classList.remove('show'));
+    return;
+  }
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key >= '1' && e.key <= '9') {
+    const idx = parseInt(e.key, 10) - 1;
+    if (PAGES[idx]) App.goto(PAGES[idx].id);
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.classList && e.target.classList.contains('modal-bg')) {
+    e.target.classList.remove('show');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const id = e.target && e.target.id;
+  if (id === 'authUser' || id === 'authPass') {
+    e.preventDefault();
+    Auth.submit();
+  }
+});
 
 /* ============================================================
    BOOT
    ============================================================ */
 async function boot() {
-  // Render UI first
   renderNav();
   renderPages();
-  Auth.init();
-
-  // Init 3D
+  await Auth.init();
   HeroScene.init();
 
-  // Train ML models (blocking but fast — ~1-2s)
-  document.getElementById('load-sub').textContent = 'Generating dataset (4,000 records)…';
-  await new Promise(r => setTimeout(r, 50));
-  document.getElementById('load-sub').textContent = 'Training ensemble + IsolationForest + LogisticRegression…';
-  await new Promise(r => setTimeout(r, 50));
-  const trainResult = ML.train();
-  document.getElementById('load-sub').textContent = `Training complete: ${(trainResult.metrics.accuracy*100).toFixed(1)}% accuracy in ${trainResult.trainingTimeMs.toFixed(0)}ms`;
+  const sub = document.getElementById('load-sub');
+  sub.textContent = 'Generating dataset (4,000 records)…';
+  await sleep(80);
+  ML.dataset = ML.generateDataset(4000);
+  sub.textContent = 'Splitting train/test (stratified 80/20)…';
+  await sleep(80);
 
-  // Update nav
+  const t0 = performance.now();
+  const byClass = {};
+  ML.dataset.forEach(d => { (byClass[d._label] = byClass[d._label] || []).push(d); });
+  ML.X_train = []; ML.y_train = [];
+  ML.X_test = []; ML.y_test = [];
+  for (const cls of Object.keys(byClass)) {
+    const arr = byClass[cls];
+    const split = Math.floor(arr.length * 0.8);
+    arr.slice(0, split).forEach(d => { ML.X_train.push(ML._extractFeatures(d)); ML.y_train.push(cls); });
+    arr.slice(split).forEach(d => { ML.X_test.push(ML._extractFeatures(d)); ML.y_test.push(cls); });
+  }
+  ML.fitScaler(ML.X_train);
+  const X_train_s = ML.X_train.map(r => ML.transform(r));
+  const X_test_s = ML.X_test.map(r => ML.transform(r));
+
+  sub.textContent = 'Training IsolationForest (12 trees)…';
+  await sleep(60);
+  ML.isoForest = ML.trainIsolationForest(X_train_s, 12, 8);
+
+  sub.textContent = 'Training Ensemble (40 bi-directional trees)…';
+  await sleep(60);
+  ML.ensemble = ML.trainDecisionEnsemble(X_train_s, ML.y_train, 40);
+
+  sub.textContent = 'Training LogisticRegression baseline…';
+  await sleep(60);
+  ML.logreg = ML.trainLogistic(X_train_s, ML.y_train);
+
+  sub.textContent = 'Evaluating on held-out test set…';
+  await sleep(60);
+  ML.metrics = ML.evaluate(X_test_s, ML.y_test);
+  ML.modelComparison = ML.evaluateAllModels(X_test_s, ML.y_test);
+  ML.featureImportance = ML.computePermutationImportance(X_test_s, ML.y_test);
+  ML._trained = true;
+  ML.ready = true;
+  ML.trainingTimeMs = performance.now() - t0;
+
+  sub.textContent = `Complete: ${(ML.metrics.accuracy*100).toFixed(1)}% acc in ${ML.trainingTimeMs.toFixed(0)}ms`;
+
   updateNavStatus();
+  SimControls._restart();
 
-  // Start live stream
-  startSimulation();
-
-  // Bind subscribers
   State.subscribe(() => {
     if (activePage === 'dashboard') Updaters.dashboard();
     else if (activePage === 'detect') Updaters.detect();
@@ -2977,13 +3288,14 @@ async function boot() {
     else if (activePage === 'admin') Updaters.admin();
   });
 
-  // Hide loader after training
-  await new Promise(r => setTimeout(r, 400));
+  await sleep(400);
   State.emit();
-  document.getElementById('loader').classList.add('hide');
-  setTimeout(() => document.getElementById('loader').remove(), 900);
+  const loader = document.getElementById('loader');
+  if (loader) {
+    loader.classList.add('hide');
+    setTimeout(() => { try { loader.remove(); } catch(e) {} }, 900);
+  }
 
-  // Initial page data bind
   setTimeout(() => {
     if (activePage === 'dashboard') Updaters.dashboard();
   }, 200);
